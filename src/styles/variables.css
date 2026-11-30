@@ -107,18 +107,23 @@
    DARK MODE: Deep Navy (#0A1128), Midnight Surface (#111C44), Lavender & Coral
    ========================================================================== */
 :root[data-theme="dark"] {
-  --bg-primary: #0A1128;             /* Deep Navy */
-  --bg-secondary: #0E1736;
-  --bg-card: #111C44;                /* Midnight Surface */
-  --bg-card-hover: #172456;
-  --bg-card-subtle: #0D1635;
-  --bg-overlay: rgba(10, 17, 40, 0.95);
+  --bg: #0F1C28;
+  --surface: #162A3A;
+  --card: #1D3647;
+  --border: rgba(145, 168, 181, 0.18);
 
-  --text-primary: #FFFFFF;            /* Pure White */
-  --text-secondary: #A5B4CB;          /* Soft Slate */
-  --text-muted: #72829E;
-  --text-dim: #4B5872;
-  --text-inverse: #0A1128;
+  --bg-primary: #0F1C28;
+  --bg-secondary: #132332;
+  --bg-card: #1D3647;
+  --bg-card-hover: #234056;
+  --bg-card-subtle: #162A3A;
+  --bg-overlay: rgba(15, 28, 40, 0.95);
+
+  --text-primary: #DCE7EA;
+  --text-secondary: #9FB4BD;
+  --text-muted: #91A8B5;
+  --text-dim: #5C7580;
+  --text-inverse: #0F1C28;
 
   /* Accents */
   --accent-lavender: #818CF8;         /* Luminous Muted Lavender */

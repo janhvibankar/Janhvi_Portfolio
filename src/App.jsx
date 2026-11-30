@@ -3,7 +3,7 @@ import { motion, useScroll, useSpring } from 'framer-motion';
 import { ThemeProvider } from './context/ThemeContext';
 import { SoundProvider } from './context/SoundContext';
 import { CustomCursor } from './components/CustomCursor/CustomCursor';
-import { Preloader } from './components/Preloader/Preloader';
+import { NetworkBackground } from './components/NetworkBackground/NetworkBackground';import { Preloader } from './components/Preloader/Preloader';
 import { Navbar } from './components/Navbar/Navbar';
 import { Hero } from './sections/Hero/Hero';
 import { About } from './sections/About/About';
@@ -113,6 +113,8 @@ function PortfolioApp() {
       {/* Custom cursor (desktop only) */}
       <CustomCursor />
 
+      {/* Subtle animated network background */}
+      <NetworkBackground />
       {/* Floating navigation */}
       <Navbar
         onOpenResume={() => setIsResumeOpen(true)}

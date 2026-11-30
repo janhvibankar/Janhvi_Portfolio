@@ -4,7 +4,7 @@ import { skillsData, marqueeTechnologies } from '../../data/skills';
 import { SectionHeader } from '../../components/SectionHeader/SectionHeader';
 import { Marquee } from '../../components/Marquee/Marquee';
 import { useSound } from '../../context/SoundContext';
-import { Cpu, Code2, Layout, Server, Database, Wrench, X, ArrowUpRight, Sparkles } from 'lucide-react';
+import { Cpu, Code2, Layout, Server, Database, Wrench, X, ChevronRight, Sparkles } from 'lucide-react';
 
 const CATEGORY_META = {
   'Programming Languages': { Icon: Code2, accent: 'var(--accent-lavender)', subtle: 'var(--accent-lavender-subtle)' },
@@ -19,26 +19,16 @@ const CATEGORY_META = {
 
 export const Skills = () => {
   const { playSound } = useSound();
-  const [activeCategory, setActiveCategory] = useState('All');
-  const [selectedSkill, setSelectedSkill] = useState(null);
+  const [selectedCategory, setSelectedCategory] = useState(null);
 
-  const categories = ['All', ...skillsData.map(s => s.category)];
-
-  const displayedGroups = activeCategory === 'All'
-    ? skillsData
-    : skillsData.filter(s => s.category === activeCategory);
-
-  // Flatten all skills for the constellation view
-  const allSkills = skillsData.flatMap(g =>
-    g.skills.map(s => ({ ...s, category: g.category }))
-  );
-  const displayedSkills = activeCategory === 'All'
-    ? allSkills
-    : allSkills.filter(s => s.category === activeCategory);
-
-  const handleSkillClick = (skill) => {
+  const handleCategoryClick = (categoryGroup) => {
     playSound('click');
-    setSelectedSkill(prev => (prev?.name === skill.name ? null : skill));
+    setSelectedCategory(categoryGroup);
+  };
+
+  const closeModal = () => {
+    playSound('click');
+    setSelectedCategory(null);
   };
 
   return (
@@ -53,88 +43,65 @@ export const Skills = () => {
         />
 
         {/* Marquee Technology Strip */}
-        <div style={{ marginBottom: '2.5rem' }}>
+        <div style={{ marginBottom: '2.25rem' }}>
           <Marquee items={marqueeTechnologies} speed={28} />
         </div>
 
-        {/* Category Pills */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', marginBottom: '2.5rem' }}>
-          {categories.map((cat) => {
-            const isActive = activeCategory === cat;
-            const meta = CATEGORY_META[cat];
-            return (
-              <button
-                key={cat}
-                onClick={() => {
-                  playSound('click');
-                  setActiveCategory(cat);
-                  setSelectedSkill(null);
-                }}
-                className="badge-tech"
-                style={{
-                  padding: '0.5rem 1.1rem',
-                  fontSize: '0.8rem',
-                  fontWeight: isActive ? 700 : 500,
-                  backgroundColor: isActive
-                    ? (meta ? meta.subtle : 'var(--accent-cobalt-subtle)')
-                    : 'var(--badge-bg)',
-                  borderColor: isActive
-                    ? (meta ? meta.accent : 'var(--accent-cobalt)')
-                    : 'var(--border-hairline)',
-                  color: isActive
-                    ? (meta ? meta.accent : 'var(--accent-cobalt)')
-                    : 'var(--text-secondary)',
-                  transition: 'all var(--transition-fast)',
-                }}
-              >
-                {cat}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Two-pane layout: skill chips + detail panel */}
+        {/* Compact Grid of Skill Categories */}
         <div
+          className="skills-grid"
           style={{
             display: 'grid',
-            gridTemplateColumns: selectedSkill ? 'minmax(0, 1fr) 340px' : '1fr',
-            gap: '2rem',
-            alignItems: 'start',
-            transition: 'grid-template-columns 0.4s ease',
+            gridTemplateColumns: 'repeat(2, 1fr)',
+            gap: '1rem',
           }}
-          className="skills-layout"
         >
-          {/* Skill Groups */}
-          <div>
-            <AnimatePresence mode="popLayout">
-              {displayedGroups.map((group, groupIdx) => {
-                const meta = CATEGORY_META[group.category] || { Icon: Code2, accent: 'var(--accent-cobalt)', subtle: 'var(--accent-cobalt-subtle)' };
-                const { Icon } = meta;
-                return (
-                  <motion.div
-                    key={group.category}
-                    initial={{ opacity: 0, y: 15 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.95 }}
-                    transition={{ duration: 0.35, delay: groupIdx * 0.05 }}
-                    style={{ marginBottom: '2rem' }}
+          {skillsData.map((group, idx) => {
+            const meta = CATEGORY_META[group.category] || { Icon: Code2, accent: 'var(--accent-cobalt)', subtle: 'var(--accent-cobalt-subtle)' };
+            const { Icon } = meta;
+            const mainSkills = group.skills.slice(0, 4).map(s => s.name).join(', ');
+            const remainingCount = group.skills.length > 4 ? group.skills.length - 4 : 0;
+
+            return (
+              <motion.div
+                key={group.category}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.4, delay: idx * 0.05 }}
+                className="card-editorial"
+                onClick={() => handleCategoryClick(group)}
+                onMouseEnter={() => playSound('hover')}
+                whileHover={{ y: -3, borderColor: meta.accent, boxShadow: 'var(--shadow-cobalt)' }}
+                style={{
+                  padding: '1.15rem 1.25rem',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between',
+                  borderRadius: 'var(--radius-lg)',
+                  backgroundColor: 'var(--bg-card)',
+                  border: '1px solid var(--border-hairline)',
+                  position: 'relative',
+                  overflow: 'hidden',
+                }}
+              >
+                <div>
+                  {/* Category Header */}
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      marginBottom: '0.5rem',
+                    }}
                   >
-                    {/* Group header */}
-                    <div
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '0.6rem',
-                        marginBottom: '0.85rem',
-                        paddingBottom: '0.6rem',
-                        borderBottom: '1px solid var(--border-hairline)',
-                      }}
-                    >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
                       <div
                         style={{
-                          width: '28px',
-                          height: '28px',
-                          borderRadius: '8px',
+                          width: '26px',
+                          height: '26px',
+                          borderRadius: '6px',
                           backgroundColor: meta.subtle,
                           color: meta.accent,
                           display: 'flex',
@@ -143,246 +110,264 @@ export const Skills = () => {
                           flexShrink: 0,
                         }}
                       >
-                        <Icon size={14} />
+                        <Icon size={13} />
                       </div>
-                      <span
+                      <h3
                         style={{
                           fontFamily: 'var(--font-sans)',
-                          fontWeight: 700,
                           fontSize: '0.95rem',
+                          fontWeight: 700,
                           color: 'var(--text-primary)',
                           letterSpacing: '-0.01em',
+                          margin: 0,
                         }}
                       >
                         {group.category}
-                      </span>
-                      <span
-                        style={{
-                          fontFamily: 'var(--font-mono)',
-                          fontSize: '0.68rem',
-                          color: 'var(--text-muted)',
-                          marginLeft: 'auto',
-                        }}
-                      >
-                        {group.skills.length} tools
-                      </span>
+                      </h3>
                     </div>
-
-                    {/* Skill chips */}
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-                      {group.skills.map((skill) => {
-                        const isSelected = selectedSkill?.name === skill.name;
-                        return (
-                          <motion.button
-                            key={skill.name}
-                            onClick={() => handleSkillClick({ ...skill, category: group.category })}
-                            onMouseEnter={() => playSound('hover')}
-                            whileHover={{ scale: 1.04 }}
-                            whileTap={{ scale: 0.97 }}
-                            style={{
-                              padding: '0.5rem 1rem',
-                              borderRadius: 'var(--radius-full)',
-                              fontFamily: 'var(--font-sans)',
-                              fontSize: '0.84rem',
-                              fontWeight: isSelected ? 700 : 500,
-                              color: isSelected ? meta.accent : 'var(--text-primary)',
-                              backgroundColor: isSelected ? meta.subtle : 'var(--bg-card)',
-                              border: `1.5px solid ${isSelected ? meta.accent : 'var(--border-hairline)'}`,
-                              transition: 'all var(--transition-fast)',
-                              cursor: 'pointer',
-                              boxShadow: isSelected ? `0 0 0 3px ${meta.subtle}` : 'none',
-                              display: 'flex',
-                              alignItems: 'center',
-                              gap: '0.3rem',
-                            }}
-                          >
-                            {skill.name}
-                            {isSelected && (
-                              <span
-                                style={{
-                                  fontFamily: 'var(--font-mono)',
-                                  fontSize: '0.62rem',
-                                  textTransform: 'uppercase',
-                                  letterSpacing: '0.04em',
-                                  opacity: 0.75,
-                                }}
-                              >
-                                {skill.level}
-                              </span>
-                            )}
-                          </motion.button>
-                        );
-                      })}
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </AnimatePresence>
-          </div>
-
-          {/* Detail panel */}
-          <AnimatePresence>
-            {selectedSkill && (
-              <motion.div
-                key={selectedSkill.name}
-                initial={{ opacity: 0, x: 24 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: 24 }}
-                transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
-                className="card-editorial"
-                style={{
-                  padding: 'clamp(1.5rem, 3vw, 2rem)',
-                  position: 'sticky',
-                  top: '5.5rem',
-                  borderColor: (() => {
-                    const m = CATEGORY_META[selectedSkill.category];
-                    return m ? m.accent : 'var(--accent-cobalt)';
-                  })(),
-                  boxShadow: 'var(--shadow-md)',
-                }}
-              >
-                {/* Close */}
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1rem' }}>
-                  <div>
-                    <div
+                    <span
                       style={{
                         fontFamily: 'var(--font-mono)',
-                        fontSize: '0.68rem',
-                        textTransform: 'uppercase',
-                        letterSpacing: '0.08em',
+                        fontSize: '0.62rem',
                         color: 'var(--text-muted)',
-                        marginBottom: '0.2rem',
                       }}
                     >
-                      {selectedSkill.category}
-                    </div>
-                    <h3
+                      {group.skills.length} skills
+                    </span>
+                  </div>
+
+                  {/* Concise List of Main Technologies */}
+                  <p
+                    style={{
+                      fontFamily: 'var(--font-mono)',
+                      fontSize: '0.74rem',
+                      color: 'var(--text-secondary)',
+                      margin: '0 0 0.75rem 0',
+                      lineHeight: 1.4,
+                      display: '-webkit-box',
+                      WebkitLineClamp: 2,
+                      WebkitBoxOrient: 'vertical',
+                      overflow: 'hidden',
+                    }}
+                  >
+                    {mainSkills}{remainingCount > 0 ? `, +${remainingCount} more` : ''}
+                  </p>
+                </div>
+
+                {/* Bottom Action Hint */}
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    paddingTop: '0.6rem',
+                    borderTop: '1px solid var(--border-hairline)',
+                    fontFamily: 'var(--font-sans)',
+                    fontSize: '0.72rem',
+                    fontWeight: 600,
+                    color: meta.accent,
+                  }}
+                >
+                  <span>View all skills</span>
+                  <ChevronRight size={13} />
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
+
+        {/* Category Detail Modal */}
+        <AnimatePresence>
+          {selectedCategory && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={closeModal}
+              style={{
+                position: 'fixed',
+                inset: 0,
+                backgroundColor: 'rgba(5, 8, 22, 0.85)',
+                backdropFilter: 'blur(12px)',
+                WebkitBackdropFilter: 'blur(12px)',
+                zIndex: 9999,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                padding: 'clamp(1rem, 3vw, 2rem)',
+              }}
+            >
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95, y: 16 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.95, y: 16 }}
+                transition={{ type: 'spring', damping: 28, stiffness: 320 }}
+                onClick={(e) => e.stopPropagation()}
+                style={{
+                  backgroundColor: 'var(--bg-card)',
+                  border: '1px solid var(--border-hairline)',
+                  borderRadius: 'var(--radius-xl)',
+                  width: '100%',
+                  maxWidth: '640px',
+                  maxHeight: '85vh',
+                  boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  overflow: 'hidden',
+                }}
+              >
+                {/* Modal Header */}
+                <div
+                  style={{
+                    padding: '1.1rem 1.35rem',
+                    borderBottom: '1px solid var(--border-hairline)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    backgroundColor: 'var(--bg-card-subtle)',
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem' }}>
+                    <div
                       style={{
-                        fontFamily: 'var(--font-sans)',
-                        fontSize: '1.4rem',
-                        fontWeight: 800,
-                        color: 'var(--text-primary)',
-                        letterSpacing: '-0.02em',
+                        width: '32px',
+                        height: '32px',
+                        borderRadius: '8px',
+                        backgroundColor: (CATEGORY_META[selectedCategory.category] || {}).subtle || 'var(--accent-cobalt-subtle)',
+                        color: (CATEGORY_META[selectedCategory.category] || {}).accent || 'var(--accent-cobalt)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
                       }}
                     >
-                      {selectedSkill.name}
-                    </h3>
+                      {React.createElement((CATEGORY_META[selectedCategory.category] || {}).Icon || Code2, { size: 16 })}
+                    </div>
+                    <div>
+                      <h3
+                        style={{
+                          fontFamily: 'var(--font-sans)',
+                          fontSize: '1.1rem',
+                          fontWeight: 800,
+                          color: 'var(--text-primary)',
+                          margin: 0,
+                        }}
+                      >
+                        {selectedCategory.category}
+                      </h3>
+                      <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', margin: 0 }}>
+                        {selectedCategory.description}
+                      </p>
+                    </div>
                   </div>
                   <button
-                    onClick={() => setSelectedSkill(null)}
+                    onClick={closeModal}
+                    className="btn-ghost"
                     style={{
-                      width: '28px',
-                      height: '28px',
+                      width: '32px',
+                      height: '32px',
                       borderRadius: '50%',
-                      backgroundColor: 'var(--badge-bg)',
-                      border: '1px solid var(--border-hairline)',
+                      padding: 0,
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      color: 'var(--text-muted)',
-                      flexShrink: 0,
                     }}
                   >
-                    <X size={13} />
+                    <X size={16} />
                   </button>
                 </div>
 
-                {/* Level badge */}
-                <div style={{ marginBottom: '1rem' }}>
-                  <span
-                    className="badge-tech"
-                    style={{
-                      backgroundColor: (() => {
-                        const m = CATEGORY_META[selectedSkill.category];
-                        return m ? m.subtle : 'var(--accent-cobalt-subtle)';
-                      })(),
-                      color: (() => {
-                        const m = CATEGORY_META[selectedSkill.category];
-                        return m ? m.accent : 'var(--accent-cobalt)';
-                      })(),
-                      borderColor: (() => {
-                        const m = CATEGORY_META[selectedSkill.category];
-                        return m ? m.accent : 'var(--accent-cobalt)';
-                      })(),
-                      fontWeight: 700,
-                      textTransform: 'uppercase',
-                      fontSize: '0.68rem',
-                      letterSpacing: '0.06em',
-                    }}
-                  >
-                    {selectedSkill.level}
-                  </span>
-                </div>
-
-                {/* Context */}
-                <p
+                {/* Modal Body / Skills List */}
+                <div
                   style={{
-                    fontSize: '0.9rem',
-                    lineHeight: 1.65,
-                    color: 'var(--text-secondary)',
-                    marginBottom: '1.25rem',
+                    padding: '1.25rem 1.35rem',
+                    overflowY: 'auto',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '0.85rem',
                   }}
                 >
-                  {selectedSkill.context}
-                </p>
-
-                {/* Projects */}
-                {selectedSkill.projects && selectedSkill.projects.length > 0 && (
-                  <div>
-                    <div
-                      style={{
-                        fontFamily: 'var(--font-mono)',
-                        fontSize: '0.68rem',
-                        textTransform: 'uppercase',
-                        letterSpacing: '0.08em',
-                        color: 'var(--text-muted)',
-                        marginBottom: '0.6rem',
-                      }}
-                    >
-                      Used in
-                    </div>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
-                      {selectedSkill.projects.map((proj, i) => (
-                        <span
-                          key={i}
-                          className="badge-tech"
-                          style={{ fontSize: '0.74rem' }}
+                  {selectedCategory.skills.map((skill, sIdx) => {
+                    const meta = CATEGORY_META[selectedCategory.category] || { accent: 'var(--accent-cobalt)', subtle: 'var(--accent-cobalt-subtle)' };
+                    return (
+                      <div
+                        key={sIdx}
+                        style={{
+                          padding: '0.85rem 1rem',
+                          backgroundColor: 'var(--bg-card-subtle)',
+                          borderRadius: 'var(--radius-md)',
+                          border: '1px solid var(--border-hairline)',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          gap: '0.3rem',
+                        }}
+                      >
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                          <span
+                            style={{
+                              fontFamily: 'var(--font-sans)',
+                              fontWeight: 700,
+                              fontSize: '0.92rem',
+                              color: 'var(--text-primary)',
+                            }}
+                          >
+                            {skill.name}
+                          </span>
+                          <span
+                            className="badge-tech"
+                            style={{
+                              fontSize: '0.62rem',
+                              padding: '0.15rem 0.5rem',
+                              backgroundColor: meta.subtle,
+                              color: meta.accent,
+                              borderColor: meta.accent,
+                              fontWeight: 600,
+                            }}
+                          >
+                            {skill.level}
+                          </span>
+                        </div>
+                        <p
+                          style={{
+                            fontSize: '0.8rem',
+                            lineHeight: 1.5,
+                            color: 'var(--text-secondary)',
+                            margin: 0,
+                          }}
                         >
-                          <ArrowUpRight size={10} />
-                          {proj}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
+                          {skill.context}
+                        </p>
+                      </div>
+                    );
+                  })}
+                </div>
 
-        {/* Click hint */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.8 }}
-          style={{
-            marginTop: '1.5rem',
-            fontFamily: 'var(--font-mono)',
-            fontSize: '0.74rem',
-            color: 'var(--text-dim)',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.4rem',
-          }}
-        >
-          <span style={{ opacity: 0.6 }}>↑</span>
-          Click any skill to explore how it was used
-        </motion.div>
+                {/* Modal Footer */}
+                <div
+                  style={{
+                    padding: '0.85rem 1.35rem',
+                    borderTop: '1px solid var(--border-hairline)',
+                    display: 'flex',
+                    justifyContent: 'flex-end',
+                    backgroundColor: 'var(--bg-card-subtle)',
+                  }}
+                >
+                  <button
+                    onClick={closeModal}
+                    className="btn-primary"
+                    style={{ fontSize: '0.78rem', padding: '0.45rem 1.1rem' }}
+                  >
+                    Close
+                  </button>
+                </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       <style>{`
         @media (max-width: 900px) {
-          .skills-layout {
+          .skills-grid {
             grid-template-columns: 1fr !important;
           }
         }

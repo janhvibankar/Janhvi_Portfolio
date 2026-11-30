@@ -115,8 +115,8 @@ export const Skills = () => {
                       <h3
                         style={{
                           fontFamily: 'var(--font-sans)',
-                          fontSize: '0.95rem',
-                          fontWeight: 700,
+                          fontSize: '1.1rem',
+                          fontWeight: 800,
                           color: 'var(--text-primary)',
                           letterSpacing: '-0.01em',
                           margin: 0,

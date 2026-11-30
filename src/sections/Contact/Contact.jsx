@@ -153,10 +153,10 @@ export const Contact = ({ onOpenResume }) => {
             Have an idea?{' '}
             <span
               style={{
-                fontFamily: 'var(--font-serif)',
-                fontStyle: 'italic',
-                fontWeight: 400,
-                color: 'var(--accent-cobalt)',
+                fontFamily: 'var(--font-sans)',
+                fontStyle: 'normal',
+                fontWeight: 800,
+                color: 'var(--color-accent)',
               }}
             >
               Let's build

@@ -118,10 +118,10 @@ export const Achievements = ({ onSelectProjectById }) => {
                       </div>
                       <p
                         style={{
-                          fontFamily: 'var(--font-serif)',
-                          fontStyle: 'italic',
+                          fontFamily: 'var(--font-sans)',
+                          fontStyle: 'normal',
                           fontSize: '0.82rem',
-                          color: 'var(--accent-cobalt)',
+                          color: 'var(--color-accent)',
                           marginBottom: '0.6rem',
                           fontWeight: 500,
                         }}

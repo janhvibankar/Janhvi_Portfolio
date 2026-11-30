@@ -41,7 +41,7 @@ export const SectionHeader = ({
                 fontFamily: 'var(--font-mono)',
                 fontSize: '0.72rem',
                 fontWeight: 700,
-                color: 'var(--accent-cobalt)',
+                color: 'var(--color-accent)',
                 backgroundColor: 'var(--accent-cobalt-subtle)',
                 padding: '0.15rem 0.45rem',
                 borderRadius: 'var(--radius-full)',
@@ -98,12 +98,12 @@ export const SectionHeader = ({
             {serifWord && (
               <span
                 style={{
-                  fontFamily: 'var(--font-serif)',
-                  fontStyle: 'italic',
-                  fontWeight: 400,
-                  color: 'var(--accent-cobalt)',
+                  fontFamily: 'var(--font-sans)',
+                  fontStyle: 'normal',
+                  fontWeight: 800,
+                  color: 'var(--color-accent)',
                   marginLeft: '0.45rem',
-                  letterSpacing: '0',
+                  letterSpacing: '-0.03em',
                 }}
               >
                 {serifWord}

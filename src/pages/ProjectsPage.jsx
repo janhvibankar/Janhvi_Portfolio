@@ -346,14 +346,14 @@ export const ProjectsPage = ({ onBackToHome, onSelectProject }) => {
                       cursor: isPlaceholder ? 'not-allowed' : 'pointer',
                       display: 'flex',
                       flexDirection: 'column',
-                      justifyContent: 'space-between',
                       overflow: 'hidden',
                       borderRadius: 'var(--radius-lg)',
                       borderColor: isHovered ? accent.border : 'var(--border-hairline)',
                       boxShadow: isHovered ? `0 16px 36px ${accent.bg}` : 'none',
                       transition: 'all var(--transition-normal)',
                       backgroundColor: 'var(--bg-card)',
-                      opacity: isPlaceholder ? 0.6 : 1
+                      opacity: isPlaceholder ? 0.6 : 1,
+                      minHeight: 'auto'
                     }}
                   >
                     {/* Project Thumbnail / Visual */}
@@ -371,7 +371,7 @@ export const ProjectsPage = ({ onBackToHome, onSelectProject }) => {
                     >
                       {isPlaceholder ? (
                         <div style={{ textAlign: 'center', color: 'var(--text-muted)' }}>
-                          <Star size={48} style={{ opacity: 0.5 }} />
+                          <Star size={24} style={{ opacity: 0.4 }} />
                         </div>
                       ) : project.architecture && project.architecture.flow ? (
                         <div style={{
@@ -381,11 +381,12 @@ export const ProjectsPage = ({ onBackToHome, onSelectProject }) => {
                           justifyContent: 'center',
                           gap: '0.5rem',
                           padding: '1rem',
-                          textAlign: 'center'
+                          textAlign: 'center',
+                          width: '100%'
                         }}>
                           <div style={{
-                            fontFamily: 'var(--font-sans)',
-                            fontSize: '0.8rem',
+                            fontFamily: 'var(--font-mono)',
+                            fontSize: '0.7rem',
                             fontWeight: 600,
                             color: project.accentColor || 'var(--accent-cobalt)',
                             textTransform: 'uppercase',
@@ -395,32 +396,44 @@ export const ProjectsPage = ({ onBackToHome, onSelectProject }) => {
                           </div>
                           <div style={{
                             display: 'flex',
-                            flexWrap: 'wrap',
+                            flexWrap: 'nowrap',
                             justifyContent: 'center',
-                            gap: '0.35rem',
-                            maxWidth: '90%'
+                            alignItems: 'center',
+                            gap: '0.3rem',
+                            maxWidth: '90%',
+                            overflow: 'hidden'
                           }}>
-                            {project.architecture.flow.map((step, i) => (
-                              <span key={i} style={{
-                                fontFamily: 'var(--font-mono)',
-                                fontSize: '0.62rem',
-                                color: 'var(--text-secondary)',
-                                backgroundColor: 'rgba(10, 17, 40, 0.6)',
-                                backdropFilter: 'blur(4px)',
-                                border: '1px solid var(--border-hairline)',
-                                borderRadius: 'var(--radius-sm)',
-                                padding: '0.2rem 0.5rem',
-                                whiteSpace: 'nowrap'
-                              }}>
-                                {step}
-                                {i < project.architecture.flow.length - 1 && ' →'}
-                              </span>
+                            {project.architecture.flow.slice(0, 3).map((step, i) => (
+                              <React.Fragment key={i}>
+                                <span style={{
+                                  fontFamily: 'var(--font-mono)',
+                                  fontSize: '0.58rem',
+                                  color: 'var(--text-secondary)',
+                                  backgroundColor: 'rgba(10, 17, 40, 0.6)',
+                                  backdropFilter: 'blur(4px)',
+                                  border: '1px solid var(--border-hairline)',
+                                  borderRadius: 'var(--radius-sm)',
+                                  padding: '0.15rem 0.4rem',
+                                  whiteSpace: 'nowrap',
+                                  overflow: 'hidden',
+                                  textOverflow: 'ellipsis',
+                                  maxWidth: '100px'
+                                }}>
+                                  {step}
+                                </span>
+                                {i < Math.min(project.architecture.flow.length, 3) - 1 && (
+                                  <span style={{ color: 'var(--text-muted)', fontSize: '0.6rem' }}>→</span>
+                                )}
+                              </React.Fragment>
                             ))}
+                            {project.architecture.flow.length > 3 && (
+                              <span style={{ color: 'var(--text-muted)', fontSize: '0.58rem', fontFamily: 'var(--font-mono)' }}>+{project.architecture.flow.length - 3}</span>
+                            )}
                           </div>
                         </div>
                       ) : (
                         <div style={{ textAlign: 'center', color: project.accentColor || 'var(--accent-cobalt)' }}>
-                          <Zap size={48} style={{ opacity: 0.8 }} />
+                          <Zap size={32} style={{ opacity: 0.8 }} />
                         </div>
                       )}
 
@@ -455,7 +468,7 @@ export const ProjectsPage = ({ onBackToHome, onSelectProject }) => {
                     </div>
 
                     {/* Card Content */}
-                    <div style={{ padding: '1.25rem', flex: 1, display: 'flex', flexDirection: 'column' }}>
+                    <div style={{ padding: '1.25rem', flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}>
                       <div
                         style={{
                           display: 'flex',
@@ -488,7 +501,9 @@ export const ProjectsPage = ({ onBackToHome, onSelectProject }) => {
                           fontWeight: 700,
                           color: isPlaceholder ? 'var(--text-muted)' : 'var(--text-primary)',
                           marginBottom: '0.6rem',
-                          lineHeight: 1.35
+                          lineHeight: 1.35,
+                          overflowWrap: 'break-word',
+                          wordBreak: 'break-word'
                         }}
                       >
                         {project.title}

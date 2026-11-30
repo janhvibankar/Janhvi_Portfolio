@@ -4,7 +4,7 @@ name: Deploy Portfolio to GitHub Pages
 on:
   push:
     branches:
-      - main
+      - Main
   workflow_dispatch:
 
 permissions:

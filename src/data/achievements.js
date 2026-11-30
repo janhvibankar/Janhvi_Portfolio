@@ -24,74 +24,51 @@ export const achievementsData = [
     ]
   },
   {
-    id: "oystercode-head",
-    title: "UI/UX Head — OysterCode Club",
-    subtitle: "Design Systems & Frontend Architecture Leadership",
-    organization: "OysterCode Club, RIT Campus",
-    year: "2024 – Present",
-    date: "Ongoing",
-    category: "Leadership",
-    featured: false,
-    badgeText: "Club Leadership",
-    description: "Directing the UI/UX design and frontend development direction for student technical products. Organizing interactive workshops, reviewing frontend implementations, and creating accessible design guidelines for campus developers.",
-    relatedProjectId: null,
-    highlights: [
-      "Led design thinking workshops and interface prototyping sessions for aspiring developers.",
-      "Architected clean, accessible UI components bridging visual aesthetics with frontend engineering.",
-      "Mentored student teams on building responsive, user-friendly hackathon web projects."
-    ],
-    proofUrl: null,
-    metrics: [
-      { label: "Role", value: "UI/UX Head" },
-      { label: "Focus", value: "Design & Frontend" },
-      { label: "Community", value: "Campus Developers" }
-    ]
-  },
-  {
-    id: "cryptex-head",
-    title: "Social Media Head — Cryptex Club",
-    subtitle: "Technical Branding & Community Engagement",
-    organization: "Cryptex Club, RIT Campus",
-    year: "2023 – 2024",
-    date: "2023 - 2024",
-    category: "Outreach & Branding",
-    featured: false,
-    badgeText: "Outreach Head",
-    description: "Spearheaded technical communication, digital branding, and event outreach for coding competitions and technical meetups, increasing student participation across technical campus initiatives.",
-    relatedProjectId: null,
-    highlights: [
-      "Designed visual campaigns, technical explainers, and announcement media for campus hackathons.",
-      "Drove higher engagement for technical competitions through clear storytelling and design.",
-      "Coordinated with student organizers to host algorithmic contests and tech talks."
-    ],
-    proofUrl: null,
-    metrics: [
-      { label: "Role", value: "Social Media Head" },
-      { label: "Focus", value: "Technical Branding" },
-      { label: "Impact", value: "Campus Reach" }
-    ]
-  },
-  {
-    id: "social-shuffle-contributor",
-    title: "Contributor — Social Shuffle Initiative",
-    subtitle: "Community Engagement & Social Development",
-    organization: "Social Shuffle Initiative",
+    id: "cognizant-hackathon",
+    title: "Cognizant Hackathon — Semi-Finalist",
+    subtitle: "Top 50 Teams Nationally",
+    organization: "Cognizant Technology Solutions",
     year: "2024",
     date: "2024",
-    category: "Community",
+    category: "Corporate Hackathon",
     featured: false,
-    badgeText: "Contributor",
-    description: "Contributed to collaborative community initiatives aimed at fostering teamwork, digital literacy, and inclusive engagement among youth and students.",
+    badgeText: "Semi-Finalist",
+    description: "Advanced to the semi-finals among thousands of participants in Cognizant's flagship hackathon. Built and presented a scalable technical solution evaluated by industry engineers and product leaders.",
     relatedProjectId: null,
     highlights: [
-      "Collaborated on social and peer-learning initiatives supporting student connection.",
-      "Contributed creative and organizational support for collaborative youth events."
+      "Selected for semi-finals from a competitive national applicant pool.",
+      "Delivered a working prototype under time-boxed hackathon constraints.",
+      "Presented technical architecture and business viability to Cognizant engineering panel."
     ],
     proofUrl: null,
     metrics: [
-      { label: "Initiative", value: "Social Shuffle" },
-      { label: "Focus", value: "Community Support" },
-      { label: "Role", value: "Active Contributor" }
+      { label: "Standing", value: "Semi-Finalist" },
+      { label: "Edition", value: "2024" },
+      { label: "Category", value: "Corporate" }
+    ]
+  },
+  {
+    id: "singapore-india-hackathon",
+    title: "Singapore–India Hackathon — Semi-Finalist",
+    subtitle: "Cross-Border Innovation Challenge",
+    organization: "Singapore–India Hackathon Organizers",
+    year: "2024",
+    date: "2024",
+    category: "International Hackathon",
+    featured: false,
+    badgeText: "Semi-Finalist",
+    description: "Reached semi-finals in the Singapore–India Hackathon, a bilateral innovation challenge fostering cross-border collaboration. Collaborated on a solution addressing shared technological challenges between the two nations.",
+    relatedProjectId: null,
+    highlights: [
+      "Advanced to semi-finals in an international bilateral hackathon.",
+      "Collaborated on cross-border problem statements with diverse team composition.",
+      "Presented solution to an international jury panel from academia and industry."
+    ],
+    proofUrl: null,
+    metrics: [
+      { label: "Standing", value: "Semi-Finalist" },
+      { label: "Edition", value: "2024" },
+      { label: "Category", value: "International" }
     ]
   },
   {

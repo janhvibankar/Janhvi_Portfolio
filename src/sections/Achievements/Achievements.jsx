@@ -32,80 +32,56 @@ export const Achievements = ({ onSelectProjectById }) => {
         />
 
         <div
+          className="achievements-grid"
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-            gap: '1.5rem',
+            gridTemplateColumns: 'repeat(2, 1fr)',
+            gap: '1rem',
           }}
         >
           {achievementsData.map((ach, idx) => {
-            const isWinner = ach.id === 'sih-2025-winner';
             return (
               <motion.div
                 key={ach.id}
-                initial={{ opacity: 0, y: 15 }}
+                initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.45, delay: idx * 0.08 }}
+                transition={{ duration: 0.4, delay: idx * 0.06 }}
                 className="card-editorial"
                 style={{
-                  padding: 'clamp(1.5rem, 3vw, 2rem)',
+                  padding: '1.25rem',
                   display: 'flex',
                   flexDirection: 'column',
-                  justifyContent: 'space-between',
-                  borderColor: isWinner ? 'var(--accent-lime-border)' : 'var(--border-hairline)',
-                  backgroundColor: isWinner ? 'var(--accent-lime-subtle)' : 'var(--bg-card)',
+                  borderColor: 'var(--border-hairline)',
+                  backgroundColor: 'var(--bg-card)',
                   position: 'relative',
                   overflow: 'hidden',
+                  height: '100%',
                 }}
-                whileHover={{ y: -6, borderColor: isWinner ? 'var(--accent-lime-dark)' : 'var(--accent-cobalt-border)', boxShadow: isWinner ? 'var(--shadow-lime)' : 'var(--shadow-cobalt)' }}
+                whileHover={{ y: -4, borderColor: 'var(--accent-cobalt-border)', boxShadow: 'var(--shadow-cobalt)' }}
               >
-                {/* Winner accent glow for SIH */}
-                {isWinner && (
-                  <div
-                    style={{
-                      position: 'absolute',
-                      top: '-50px',
-                      right: '-50px',
-                      width: '220px',
-                      height: '220px',
-                      borderRadius: '50%',
-                      background: 'radial-gradient(circle, var(--accent-lime-subtle) 0%, transparent 60%)',
-                      pointerEvents: 'none',
-                      filter: 'blur(35px)',
-                    }}
-                  />
-                )}
-
                 <div style={{ position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', height: '100%' }}>
                   {/* Badges row */}
                   <div
                     style={{
                       display: 'flex',
                       alignItems: 'center',
-                      gap: '0.6rem',
-                      marginBottom: '1rem',
-                      flexWrap: 'wrap',
+                      justifyContent: 'space-between',
+                      marginBottom: '0.75rem',
+                      gap: '0.5rem',
                     }}
                   >
-                    <span className={`badge-tech ${isWinner ? 'badge-lime' : 'badge-cobalt'}`} style={{ fontSize: '0.7rem', padding: '0.35rem 0.9rem' }}>
-                      {isWinner ? <Trophy size={11} /> : <Award size={11} />}
-                      {ach.badgeText}
-                    </span>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                      <span className="badge-tech badge-cobalt" style={{ fontSize: '0.62rem', padding: '0.2rem 0.6rem' }}>
+                        <Award size={10} />
+                        {ach.badgeText}
+                      </span>
+                    </div>
                     <span
                       style={{
                         fontFamily: 'var(--font-mono)',
-                        fontSize: '0.7rem',
-                        color: 'var(--text-muted)',
-                      }}
-                    >
-                      {ach.organization}
-                    </span>
-                    <span
-                      style={{
-                        fontFamily: 'var(--font-mono)',
-                        fontSize: '0.7rem',
-                        color: isWinner ? 'var(--accent-lime-dark)' : 'var(--accent-coral)',
+                        fontSize: '0.62rem',
+                        color: 'var(--accent-coral)',
                         fontWeight: 600,
                       }}
                     >
@@ -113,29 +89,41 @@ export const Achievements = ({ onSelectProjectById }) => {
                     </span>
                   </div>
 
-                  <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-                    <div>
+                  <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+                    <div style={{ marginBottom: '0.75rem' }}>
                       <h3
                         style={{
                           fontFamily: 'var(--font-sans)',
-                          fontSize: isWinner ? 'clamp(1.35rem, 2.8vw, 1.7rem)' : '1.15rem',
-                          fontWeight: isWinner ? 800 : 700,
+                          fontSize: '1.05rem',
+                          fontWeight: 800,
                           color: 'var(--text-primary)',
-                          letterSpacing: isWinner ? '-0.025em' : '-0.015em',
-                          marginBottom: '0.35rem',
-                          lineHeight: isWinner ? 1.15 : 1.25,
+                          letterSpacing: '-0.01em',
+                          marginBottom: '0.15rem',
+                          lineHeight: 1.2,
                         }}
                       >
                         {ach.title}
                       </h3>
+                      <div
+                        style={{
+                          fontFamily: 'var(--font-mono)',
+                          fontSize: '0.65rem',
+                          color: 'var(--text-muted)',
+                          marginBottom: '0.35rem',
+                          textTransform: 'uppercase',
+                          letterSpacing: '0.02em'
+                        }}
+                      >
+                        {ach.organization}
+                      </div>
                       <p
                         style={{
                           fontFamily: 'var(--font-serif)',
                           fontStyle: 'italic',
-                          fontSize: isWinner ? '1rem' : '0.88rem',
-                          color: isWinner ? 'var(--accent-coral)' : 'var(--accent-cobalt)',
-                          marginBottom: '0.85rem',
-                          fontWeight: isWinner ? 500 : 400,
+                          fontSize: '0.82rem',
+                          color: 'var(--accent-cobalt)',
+                          marginBottom: '0.6rem',
+                          fontWeight: 500,
                         }}
                       >
                         {ach.subtitle}
@@ -143,87 +131,71 @@ export const Achievements = ({ onSelectProjectById }) => {
 
                       <p
                         style={{
-                          fontSize: '0.9rem',
-                          lineHeight: 1.65,
+                          fontSize: '0.8rem',
+                          lineHeight: 1.5,
                           color: 'var(--text-secondary)',
-                          marginBottom: '1.25rem',
+                          marginBottom: '0.75rem',
                         }}
                       >
                         {ach.description}
                       </p>
 
-                      {/* Highlights */}
+                      {/* Highlights - Compact layout */}
                       {ach.highlights && ach.highlights.length > 0 && (
-                        <div>
-                          <div
-                            style={{
-                              fontFamily: 'var(--font-mono)',
-                              fontSize: '0.62rem',
-                              textTransform: 'uppercase',
-                              letterSpacing: '0.08em',
-                              color: 'var(--text-muted)',
-                              marginBottom: '0.6rem',
-                            }}
-                          >
-                            // Key Highlights
-                          </div>
-                          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                            {ach.highlights.map((h, i) => (
-                              <motion.div
-                                key={i}
-                                initial={{ opacity: 0, x: 8 }}
-                                whileInView={{ opacity: 1, x: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ delay: i * 0.06, duration: 0.35 }}
-                                style={{
-                                  display: 'flex',
-                                  gap: '0.55rem',
-                                  alignItems: 'flex-start',
-                                  fontSize: '0.84rem',
-                                  color: 'var(--text-secondary)',
-                                  lineHeight: 1.5,
-                                }}
-                              >
-                                <CheckCircle2
-                                  size={13}
-                                  style={{ color: isWinner ? 'var(--accent-lime-dark)' : 'var(--accent-cobalt)', flexShrink: 0, marginTop: '2px' }}
-                                />
-                                <span>{h}</span>
-                              </motion.div>
-                            ))}
-                          </div>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
+                          {ach.highlights.map((h, i) => (
+                            <div
+                              key={i}
+                              style={{
+                                display: 'flex',
+                                gap: '0.4rem',
+                                alignItems: 'flex-start',
+                                fontSize: '0.74rem',
+                                color: 'var(--text-secondary)',
+                                lineHeight: 1.4,
+                              }}
+                            >
+                              <CheckCircle2
+                                size={11}
+                                style={{ color: 'var(--accent-cobalt)', flexShrink: 0, marginTop: '2px' }}
+                              />
+                              <span>{h}</span>
+                            </div>
+                          ))}
                         </div>
                       )}
                     </div>
 
                     {/* Actions / Metrics */}
-                    <div style={{ marginTop: '1.25rem', paddingTop: '1rem', borderTop: '1px solid var(--border-hairline)' }}>
-                      {isWinner && ach.relatedProjectId && (
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
-                          <button onClick={handleCelebrate} className="btn-lime" style={{ fontSize: '0.8rem' }}>
-                            <Sparkles size={13} />
-                            <span>Celebrate!</span>
+                    <div style={{ marginTop: 'auto', paddingTop: '0.75rem', borderTop: '1px solid var(--border-hairline)' }}>
+                      {ach.id === 'sih-2025-winner' && ach.relatedProjectId ? (
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                          <button
+                            onClick={handleCelebrate}
+                            className="btn-lime"
+                            style={{ fontSize: '0.7rem', padding: '0.35rem 0.7rem' }}
+                          >
+                            <Sparkles size={11} />
+                            <span>Celebrate</span>
                           </button>
                           <button
                             onClick={() => { playSound('click'); onSelectProjectById(ach.relatedProjectId); }}
                             className="btn-secondary"
-                            style={{ fontSize: '0.8rem' }}
+                            style={{ fontSize: '0.7rem', padding: '0.35rem 0.7rem' }}
                           >
-                            <span>Inspect Winning Architecture</span>
-                            <ArrowUpRight size={12} />
+                            <span>Inspect Project</span>
+                            <ArrowUpRight size={11} />
                           </button>
                         </div>
-                      )}
-
-                      {ach.metrics && !isWinner && (
+                      ) : ach.metrics && (
                         <div
                           style={{
                             display: 'grid',
                             gridTemplateColumns: 'repeat(3, 1fr)',
-                            gap: '0.5rem',
-                            padding: '0.75rem',
+                            gap: '0.35rem',
+                            padding: '0.5rem',
                             backgroundColor: 'var(--bg-card-subtle)',
-                            borderRadius: 'var(--radius-md)',
+                            borderRadius: 'var(--radius-sm)',
                             border: '1px solid var(--border-hairline)',
                           }}
                         >
@@ -232,10 +204,9 @@ export const Achievements = ({ onSelectProjectById }) => {
                               <div
                                 style={{
                                   fontFamily: 'var(--font-sans)',
-                                  fontSize: '0.95rem',
+                                  fontSize: '0.85rem',
                                   fontWeight: 700,
                                   color: 'var(--text-primary)',
-                                  letterSpacing: '-0.01em',
                                 }}
                               >
                                 {m.value}
@@ -243,11 +214,10 @@ export const Achievements = ({ onSelectProjectById }) => {
                               <div
                                 style={{
                                   fontFamily: 'var(--font-mono)',
-                                  fontSize: '0.58rem',
+                                  fontSize: '0.54rem',
                                   color: 'var(--text-muted)',
                                   textTransform: 'uppercase',
-                                  letterSpacing: '0.03em',
-                                  marginTop: '0.15rem',
+                                  marginTop: '0.1rem',
                                 }}
                               >
                                 {m.label}
@@ -265,9 +235,14 @@ export const Achievements = ({ onSelectProjectById }) => {
         </div>
 
         <style>{`
+          @media (max-width: 900px) {
+            .achievements-grid {
+              grid-template-columns: 1fr !important;
+            }
+          }
           @media (max-width: 640px) {
             .card-editorial {
-              padding: 1.25rem !important;
+              padding: 1rem !important;
             }
           }
         `}</style>

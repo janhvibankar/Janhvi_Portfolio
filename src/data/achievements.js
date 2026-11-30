@@ -28,8 +28,8 @@ export const achievementsData = [
     title: "Cognizant Hackathon — Semi-Finalist",
     subtitle: "Top 50 Teams Nationally",
     organization: "Cognizant Technology Solutions",
-    year: "2024",
-    date: "2024",
+    year: "2026",
+    date: "2026",
     category: "Corporate Hackathon",
     featured: false,
     badgeText: "Semi-Finalist",
@@ -43,7 +43,7 @@ export const achievementsData = [
     proofUrl: null,
     metrics: [
       { label: "Standing", value: "Semi-Finalist" },
-      { label: "Edition", value: "2024" },
+      { label: "Edition", value: "2026" },
       { label: "Category", value: "Corporate" }
     ]
   },
@@ -52,8 +52,8 @@ export const achievementsData = [
     title: "Singapore–India Hackathon — Semi-Finalist",
     subtitle: "Cross-Border Innovation Challenge",
     organization: "Singapore–India Hackathon Organizers",
-    year: "2024",
-    date: "2024",
+    year: "2026",
+    date: "2026",
     category: "International Hackathon",
     featured: false,
     badgeText: "Semi-Finalist",
@@ -67,7 +67,7 @@ export const achievementsData = [
     proofUrl: null,
     metrics: [
       { label: "Standing", value: "Semi-Finalist" },
-      { label: "Edition", value: "2024" },
+      { label: "Edition", value: "2026" },
       { label: "Category", value: "International" }
     ]
   },

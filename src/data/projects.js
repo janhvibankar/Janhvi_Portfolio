@@ -205,5 +205,53 @@ export const projectsData = [
         "Secure Token-Based API Session Vault"
       ]
     }
+  },
+  {
+    id: "placeholder-mobile-repair",
+    title: "Mobile Repair Shop Management System",
+    tagline: "System concept for repair shop management",
+    shortDescription: "A web-based system concept for managing mobile repair shop operations, customer records, repair requests, and service tracking.",
+    detailedDescription: "Currently a placeholder project for a shop management system.",
+    category: "Full Stack",
+    status: "Placeholder",
+    featured: false,
+    placeholder: true,
+    year: "2026",
+    technologies: ["Placeholder"],
+    github: null,
+    live: null,
+    metrics: []
+  },
+  {
+    id: "placeholder-ios-app",
+    title: "iOS Application Development",
+    tagline: "Functional mobile experience concept",
+    shortDescription: "An iOS application development project focused on creating a functional mobile experience with an intuitive interface and practical features.",
+    detailedDescription: "Currently a placeholder project for an iOS application.",
+    category: "Mobile Apps",
+    status: "Placeholder",
+    featured: false,
+    placeholder: true,
+    year: "2026",
+    technologies: ["Swift", "SwiftUI"],
+    github: null,
+    live: null,
+    metrics: []
+  },
+  {
+    id: "placeholder-ats-checker",
+    title: "Resume ATS Score Checker",
+    tagline: "Resume analysis application concept",
+    shortDescription: "A resume analysis application concept that evaluates resumes against job descriptions and provides feedback on ATS compatibility and relevant keywords.",
+    detailedDescription: "Currently a placeholder project for a resume analysis tool.",
+    category: "Full Stack",
+    status: "Placeholder",
+    featured: false,
+    placeholder: true,
+    year: "2026",
+    technologies: ["Placeholder"],
+    github: null,
+    live: null,
+    metrics: []
   }
 ];

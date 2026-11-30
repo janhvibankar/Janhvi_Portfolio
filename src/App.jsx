@@ -15,6 +15,7 @@ import { Experience } from './sections/Experience/Experience';
 import { Certificates } from './sections/Certificates/Certificates';
 import { Contact } from './sections/Contact/Contact';
 import { CertificationsPage } from './pages/CertificationsPage';
+import { ProjectsPage } from './pages/ProjectsPage';
 import { ProjectModal } from './components/ProjectModal/ProjectModal';
 import { CertificateModal } from './components/CertificateModal/CertificateModal';
 import { ResumeModal } from './components/ResumeModal/ResumeModal';
@@ -45,6 +46,9 @@ function PortfolioApp() {
       if (hash === '#/certifications' || hash === '#certifications-gallery') {
         return 'certifications';
       }
+      if (hash === '#/projects' || hash === '#projects-gallery') {
+        return 'projects';
+      }
     }
     return 'home';
   });
@@ -56,7 +60,10 @@ function PortfolioApp() {
       if (hash === '#/certifications' || hash === '#certifications-gallery') {
         setView('certifications');
         window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else if (view === 'certifications' && (hash === '' || hash === '#' || hash.startsWith('#'))) {
+      } else if (hash === '#/projects' || hash === '#projects-gallery') {
+        setView('projects');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if ((view === 'certifications' || view === 'projects') && (hash === '' || hash === '#' || hash.startsWith('#'))) {
         setView('home');
       }
     };
@@ -68,6 +75,12 @@ function PortfolioApp() {
   const navigateToCertifications = () => {
     window.location.hash = '#/certifications';
     setView('certifications');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const navigateToProjects = () => {
+    window.location.hash = '#/projects';
+    setView('projects');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -101,11 +114,12 @@ function PortfolioApp() {
       <CustomCursor />
 
       {/* Floating navigation */}
-      <Navbar 
+      <Navbar
         onOpenResume={() => setIsResumeOpen(true)}
         currentView={view}
         onNavigateHome={navigateToHome}
         onNavigateCertifications={navigateToCertifications}
+        onNavigateProjects={navigateToProjects}
       />
 
       {/* Main views */}
@@ -116,17 +130,24 @@ function PortfolioApp() {
             onSelectCertificate={(cert) => setSelectedCertificate(cert)}
           />
         </main>
+      ) : view === 'projects' ? (
+        <main>
+          <ProjectsPage
+            onBackToHome={() => navigateToHome('#projects')}
+            onSelectProject={(proj) => setSelectedProject(proj)}
+          />
+        </main>
       ) : (
         <main>
           <Hero onOpenResume={() => setIsResumeOpen(true)} />
           <HeroMarquee />
           <About />
           <Skills />
-          <Projects onSelectProject={(p) => setSelectedProject(p)} />
+          <Projects onSelectProject={(p) => setSelectedProject(p)} onExploreAll={navigateToProjects} />
           <Achievements onSelectProjectById={handleSelectProjectById} />
           <Experience />
-          <Certificates 
-            onSelectCertificate={(c) => setSelectedCertificate(c)} 
+          <Certificates
+            onSelectCertificate={(c) => setSelectedCertificate(c)}
             onViewAllCertificates={navigateToCertifications}
           />
           <Contact onOpenResume={() => setIsResumeOpen(true)} />

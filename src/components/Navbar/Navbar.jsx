@@ -14,7 +14,7 @@ const NAV_ITEMS = [
   { label: 'Contact', href: '#contact' }
 ];
 
-export const Navbar = ({ onOpenResume, currentView = 'home', onNavigateHome, onNavigateCertifications }) => {
+export const Navbar = ({ onOpenResume, currentView = 'home', onNavigateHome, onNavigateCertifications, onNavigateProjects }) => {
   const [activeSection, setActiveSection] = useState('hero');
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -73,6 +73,15 @@ export const Navbar = ({ onOpenResume, currentView = 'home', onNavigateHome, onN
       return;
     }
 
+    if (currentView === 'projects') {
+      if (href === '#projects') {
+        // Already on projects
+        return;
+      }
+      onNavigateHome(href);
+      return;
+    }
+
     const target = document.querySelector(href);
     if (target) {
       target.scrollIntoView({ behavior: 'smooth' });
@@ -82,7 +91,7 @@ export const Navbar = ({ onOpenResume, currentView = 'home', onNavigateHome, onN
   const handleLogoClick = (e) => {
     e.preventDefault();
     playSound('click');
-    if (currentView === 'certifications') {
+    if (currentView === 'certifications' || currentView === 'projects') {
       onNavigateHome('#hero');
     } else {
       const heroEl = document.getElementById('hero');
@@ -183,6 +192,24 @@ export const Navbar = ({ onOpenResume, currentView = 'home', onNavigateHome, onN
                 onClick={() => {
                   playSound('click');
                   onNavigateHome('#certificates');
+                }}
+                className="btn-ghost"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.4rem',
+                  fontSize: '0.82rem',
+                  padding: '0.35rem 0.85rem'
+                }}
+              >
+                <ArrowLeft size={14} />
+                <span>Back to Homepage</span>
+              </button>
+            ) : currentView === 'projects' ? (
+              <button
+                onClick={() => {
+                  playSound('click');
+                  onNavigateHome('#projects');
                 }}
                 className="btn-ghost"
                 style={{
@@ -367,17 +394,30 @@ export const Navbar = ({ onOpenResume, currentView = 'home', onNavigateHome, onN
               ))}
 
               {currentView === 'home' && (
-                <button
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    onNavigateCertifications();
-                  }}
-                  className="btn-ghost"
-                  style={{ justifyContent: 'flex-start', marginTop: '0.5rem' }}
-                >
-                  <span>All Certifications Gallery</span>
-                  <ArrowUpRight size={16} />
-                </button>
+                <>
+                  <button
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      onNavigateCertifications();
+                    }}
+                    className="btn-ghost"
+                    style={{ justifyContent: 'flex-start', marginTop: '0.5rem' }}
+                  >
+                    <span>All Certifications Gallery</span>
+                    <ArrowUpRight size={16} />
+                  </button>
+                  <button
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      onNavigateProjects();
+                    }}
+                    className="btn-ghost"
+                    style={{ justifyContent: 'flex-start' }}
+                  >
+                    <span>All Projects Gallery</span>
+                    <ArrowUpRight size={16} />
+                  </button>
+                </>
               )}
             </div>
 

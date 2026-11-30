@@ -41,7 +41,7 @@ export const profileData = {
     email: "janhvibankar2@gmail.com",
     phone: "+91-9421894793",
     github: "https://github.com/janhvibankar",
-    linkedin: "https://linkedin.com/in/janhvi-bankar"
+    linkedin: "https://www.linkedin.com/in/janhvi-bankar-4ba94b289/"
   },
   stats: [
     { label: "B.Tech CPI", value: "8.37", note: "RIT (2023–2027)" },

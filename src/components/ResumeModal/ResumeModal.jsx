@@ -194,7 +194,7 @@ export const ResumeModal = ({ isOpen, onClose }) => {
                 </span>
                 <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
                   <Linkedin size={13} style={{ color: 'var(--accent-lavender)' }} />
-                  linkedin.com/in/janhvi-bankar
+                  {profileData.contact.linkedin}
                 </span>
               </div>
             </div>

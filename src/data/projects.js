@@ -63,7 +63,7 @@ export const projectsData = [
     shortDescription: "An AI-based risk prediction system forecasting daily migraine risk from lifestyle indicators (sleep, stress, hydration, mood, screen time), weather features, a FastAPI ML service, Firebase Firestore, and an integrated RAG chatbot.",
     detailedDescription: "MigraineGuardian is an early warning health intelligence platform that analyzes multivariable lifestyle and environmental triggers to forecast daily migraine risk levels. It features an asynchronous FastAPI ML service, predictive models incorporating weather metrics, Firebase Firestore for check-ins, SHAP-based feature importance explanations, and an integrated RAG chatbot for document-grounded healthcare advice.",
     category: "Applied AI/ML",
-    status: "Ongoing",
+    status: "Completed",
     featured: true,
     year: "2024 – 2025",
     accentColor: "var(--accent-lavender)",

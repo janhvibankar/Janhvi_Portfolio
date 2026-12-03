@@ -218,7 +218,7 @@ export const projectsData = [
     year: "2025",
     accentColor: "var(--accent-coral)",
     technologies: ["HTML5", "CSS3", "JavaScript", "Node.js", "Express", "MongoDB", "Mongoose", "bcryptjs"],
-    github: null,
+    github: "https://github.com/janhvibankar/KPlus-Mobile_Phone_Repair_Booking_Platform",
     live: null,
     metrics: [
       { label: "Supported Brands", value: "11 Brands" },

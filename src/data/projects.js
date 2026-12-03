@@ -289,5 +289,60 @@ export const projectsData = [
     github: null,
     live: null,
     metrics: []
+  },
+  {
+    id: "blockchain-certificate-verification",
+    title: "Blockchain Certificate Verification System",
+    tagline: "Tamper-proof credential verification using Ethereum, IPFS & React",
+    shortDescription: "A decentralized certificate verification platform enabling institutions to issue tamper-proof credentials on Ethereum (Sepolia testnet), with IPFS for document storage, MetaMask wallet integration, and a React frontend for instant verification by employers and verifiers.",
+    detailedDescription: "This project builds a trustless credential verification system where educational institutions and organizations issue digital certificates as NFTs (ERC-721) on the Ethereum Sepolia testnet. Certificate metadata and documents are stored on IPFS via Pinata, ensuring immutability and censorship resistance. The React frontend integrates MetaMask for wallet connections, allowing issuers to mint certificates and verifiers to instantly validate authenticity by checking on-chain ownership and IPFS content hashes. The smart contract enforces role-based access control (only authorized issuers can mint), and the system emits events for off-chain indexing. This eliminates forged credentials and provides a transparent, auditable verification trail without centralized authorities.",
+    category: "Full Stack",
+    status: "Completed",
+    featured: true,
+    year: "2025",
+    accentColor: "var(--accent-lime)",
+    technologies: ["Solidity", "Ethereum (Sepolia)", "Hardhat", "IPFS (Pinata)", "React.js", "MetaMask", "Ethers.js", "Node.js/Express"],
+    github: "https://github.com/janhvibankar/Blockchain-Certificate-Verification-System",
+    live: null,
+    metrics: [
+      { label: "Network", value: "Ethereum Sepolia" },
+      { label: "Verification Time", value: "~15 sec on-chain" },
+      { label: "Smart Contract", value: "ERC-721 + Role Control" }
+    ],
+    myContribution: [
+      "Designed and deployed an ERC-721 smart contract with role-based access control (OpenZeppelin AccessControl) for authorized certificate issuance on Ethereum Sepolia.",
+      "Built the complete React frontend with MetaMask integration (Ethers.js v6) for wallet connection, certificate minting, and instant verification flows.",
+      "Integrated IPFS via Pinata for decentralized certificate document and metadata storage, ensuring content-addressed immutability.",
+      "Implemented issuer dashboard for batch certificate minting and verifier interface for one-click on-chain validation with IPFS hash cross-check."
+    ],
+    keyFeatures: [
+      "ERC-721 NFT certificates with on-chain provenance and immutable ownership records.",
+      "Role-based issuer authorization using OpenZeppelin AccessControl (only whitelisted addresses can mint).",
+      "IPFS (Pinata) integration for decentralized, tamper-proof certificate document and metadata storage.",
+      "MetaMask wallet connection via Ethers.js v6 for seamless Web3 user experience.",
+      "Instant verification portal: verifiers scan QR code or enter certificate ID to validate on-chain ownership and IPFS content hash.",
+      "Event-driven architecture emitting Transfer and Issued events for off-chain indexing and analytics."
+    ],
+    challenges: [
+      "Ensuring gas-efficient batch minting for institutional issuers issuing hundreds of certificates per transaction.",
+      "Handling IPFS gateway latency and Pinata rate limits while maintaining responsive verification UX.",
+      "Designing a secure role management flow for adding/removing authorized issuers without contract upgradeability."
+    ],
+    outcomes: [
+      "Deployed and verified smart contract on Sepolia testnet with 100+ test certificates minted and verified.",
+      "Achieved sub-20-second end-to-end verification latency from wallet connect to on-chain validation result.",
+      "Delivered a production-ready dApp architecture extensible to mainnet with minimal configuration changes."
+    ],
+    architecture: {
+      type: "Decentralized Verification & Web3 Pipeline",
+      flow: [
+        "Issuer Connects MetaMask (Ethers.js v6)",
+        "Certificate Metadata & Document Uploaded to IPFS (Pinata)",
+        "Smart Contract Mint: ERC-721 safeMint with Role Check",
+        "On-Chain Event Emission (Transfer + Custom Issued Event)",
+        "Verifier Enters Certificate ID or Scans QR Code",
+        "Frontend Reads On-Chain Owner & Token URI → IPFS Hash Cross-Check"
+      ]
+    }
   }
 ];

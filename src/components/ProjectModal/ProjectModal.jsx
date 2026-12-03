@@ -95,16 +95,40 @@ export const ProjectModal = ({ project, onClose }) => {
           {/* Header Metadata */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.85rem', flexWrap: 'wrap' }}>
             <span className="badge-tech badge-cobalt">{project.category}</span>
-            <span
-              style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: '0.74rem',
-                color: project.status === 'Completed' ? 'var(--accent-cobalt)' : 'var(--accent-coral)',
-                fontWeight: 600
-              }}
-            >
-              • {project.status}
-            </span>
+            {project.placeholder ? (
+              <span
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.74rem',
+                  color: 'var(--text-muted)',
+                  fontWeight: 600
+                }}
+              >
+                • Placeholder
+              </span>
+            ) : project.status !== 'Completed' ? (
+              <span
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.74rem',
+                  color: 'var(--accent-coral)',
+                  fontWeight: 600
+                }}
+              >
+                • {project.status}
+              </span>
+            ) : project.id === 'bharatanatyam-learning-app' ? (
+              <span
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.74rem',
+                  color: 'var(--accent-coral)',
+                  fontWeight: 600
+                }}
+              >
+                • SIH '25 Winner
+              </span>
+            ) : null}
             <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
               Year: {project.year}
             </span>
@@ -369,6 +393,32 @@ export const ProjectModal = ({ project, onClose }) => {
               ))}
             </div>
           </div>
+
+          {/* Current Scope Notes / Limitations */}
+          {project.notes && project.notes.length > 0 && (
+            <div style={{ marginBottom: '2.5rem', padding: '1.25rem', backgroundColor: 'var(--bg-card-subtle)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border-hairline)' }}>
+              <h4
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.75rem',
+                  letterSpacing: '0.08em',
+                  textTransform: 'uppercase',
+                  color: 'var(--accent-coral)',
+                  marginBottom: '0.65rem'
+                }}
+              >
+                // Scope Notes & Limitations
+              </h4>
+              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+                {project.notes.map((note, idx) => (
+                  <li key={idx} style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', display: 'flex', gap: '0.5rem' }}>
+                    <span style={{ color: 'var(--accent-coral)' }}>•</span>
+                    <span>{note}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           {/* Actions Bottom Bar */}
           <div

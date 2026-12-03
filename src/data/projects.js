@@ -207,20 +207,56 @@ export const projectsData = [
     }
   },
   {
-    id: "placeholder-mobile-repair",
-    title: "Mobile Repair Shop Management System",
-    tagline: "System concept for repair shop management",
-    shortDescription: "A web-based system concept for managing mobile repair shop operations, customer records, repair requests, and service tracking.",
-    detailedDescription: "Currently a placeholder project for a shop management system.",
+    id: "kplus-repair-app",
+    title: "KPlus: Doorstep Mobile Repair Booking App",
+    tagline: "Multi-page web app for smartphone brand browsing, repair pricing & doorstep booking",
+    shortDescription: "A multi-page web app for browsing smartphone brands and models, comparing repair prices, and booking doorstep repairs, with a Node.js, Express and MongoDB authentication backend.",
+    detailedDescription: "KPlus is a collaborative team project for discovering doorstep smartphone repair services. Users sign up or log in, pick a brand and model, choose a service city, add repair services to a live cost estimate in INR, and confirm a booking. It brings brand selection, model-level repair catalogs, price comparison and service-city selection into one guided flow for regional Maharashtra service areas (Islampur, Sangli, Kolhapur, Karad).",
     category: "Full Stack",
-    status: "Placeholder",
+    status: "Completed",
     featured: false,
-    placeholder: true,
-    year: "2026",
-    technologies: ["Placeholder"],
+    year: "2025",
+    accentColor: "var(--accent-coral)",
+    technologies: ["HTML5", "CSS3", "JavaScript", "Node.js", "Express", "MongoDB", "Mongoose", "bcryptjs"],
     github: null,
     live: null,
-    metrics: []
+    metrics: [
+      { label: "Supported Brands", value: "11 Brands" },
+      { label: "Device Pages", value: "69 Models" },
+      { label: "Backend API", value: "Express & Mongoose" }
+    ],
+    myContribution: [
+      "Collaborative team project; see my contribution above.",
+      "Developed the backend authentication REST APIs (/api/register, /api/login) with duplicate-email checks and bcryptjs password hashing.",
+      "Built the client-side authentication flow, brand hub navigation, interactive repair cart with INR currency formatting, and client-side .txt account summary generation."
+    ],
+    keyFeatures: [
+      "User registration and login via REST API with duplicate-email check and bcryptjs password hashing (10 salt rounds).",
+      "Authentication gate on the landing page with user-initials avatar and logout confirmation.",
+      "Brand hub and brand model pages covering 11 brands and 69 device repair pages.",
+      "Interactive repair cart: add/remove services, dynamic total with en-IN currency formatting, city selector, and booking confirmation modal.",
+      "Downloadable .txt account summary generated client-side after login or signup.",
+      "Hero slider and FAQ accordions on the landing page."
+    ],
+    challenges: [
+      "Orchestrating multi-page redirect navigation between brand catalogs, model lists, and device repair detail pages.",
+      "Managing dynamic cart state and Indian-locale currency calculations cleanly across vanilla JavaScript modules."
+    ],
+    outcomes: [
+      "Delivered a fully integrated multi-page repair booking web application with a robust Express/MongoDB backend.",
+      "Streamlined regional doorstep repair discovery across 4 Maharashtra service cities."
+    ],
+    architecture: {
+      type: "Service Booking & Catalog Pipeline",
+      flow: [
+        "Auth Modal -> Brand & Model Catalog -> Repair Cart & Booking",
+        "Landing page + auth modal (client/index.html, script.js)",
+        "POST /api/register or /api/login to Express API (server.js)",
+        "Mongoose User model in MongoDB (users collection)",
+        "API returns sanitized JSON; client stores currentUser",
+        "Brand hub & repair cart; Repair cart and booking confirmation"
+      ]
+    }
   },
   {
     id: "placeholder-ios-app",

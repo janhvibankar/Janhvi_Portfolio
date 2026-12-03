@@ -574,15 +574,38 @@ export const ProjectsPage = ({ onBackToHome, onSelectProject }) => {
                           marginTop: 'auto'
                         }}
                       >
-                        <span
-                          style={{
-                            fontFamily: 'var(--font-mono)',
-                            fontSize: '0.68rem',
-                            color: 'var(--text-muted)',
-                          }}
-                        >
-                          {project.status}
-                        </span>
+                        {project.placeholder ? (
+                          <span
+                            style={{
+                              fontFamily: 'var(--font-mono)',
+                              fontSize: '0.68rem',
+                              color: 'var(--text-muted)',
+                            }}
+                          >
+                            Placeholder
+                          </span>
+                        ) : project.status !== 'Completed' ? (
+                          <span
+                            style={{
+                              fontFamily: 'var(--font-mono)',
+                              fontSize: '0.68rem',
+                              color: 'var(--text-muted)',
+                            }}
+                          >
+                            {project.status}
+                          </span>
+                        ) : project.id === 'bharatanatyam-learning-app' ? (
+                          <span
+                            style={{
+                              fontFamily: 'var(--font-mono)',
+                              fontSize: '0.68rem',
+                              color: 'var(--accent-coral)',
+                              fontWeight: 600
+                            }}
+                          >
+                            SIH '25 Winner
+                          </span>
+                        ) : null}
 
                         {!isPlaceholder && (
                           <span

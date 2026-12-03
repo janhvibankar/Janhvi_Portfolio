@@ -302,7 +302,7 @@ export const projectsData = [
     year: "2025",
     accentColor: "var(--accent-lime)",
     technologies: ["Solidity", "Ethereum (Sepolia)", "Hardhat", "IPFS (Pinata)", "React.js", "MetaMask", "Ethers.js", "Node.js/Express"],
-    github: "https://github.com/janhvibankar/Blockchain-Certificate-Verification-System",
+    github: "https://github.com/janhvibankar/Blockchain_certificate_verification",
     live: null,
     metrics: [
       { label: "Network", value: "Ethereum Sepolia" },

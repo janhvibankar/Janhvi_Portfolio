@@ -293,55 +293,84 @@ export const projectsData = [
   {
     id: "blockchain-certificate-verification",
     title: "Blockchain Certificate Verification System",
-    tagline: "Tamper-proof credential verification using Ethereum, IPFS & React",
-    shortDescription: "A decentralized certificate verification platform enabling institutions to issue tamper-proof credentials on Ethereum (Sepolia testnet), with IPFS for document storage, MetaMask wallet integration, and a React frontend for instant verification by employers and verifiers.",
-    detailedDescription: "This project builds a trustless credential verification system where educational institutions and organizations issue digital certificates as NFTs (ERC-721) on the Ethereum Sepolia testnet. Certificate metadata and documents are stored on IPFS via Pinata, ensuring immutability and censorship resistance. The React frontend integrates MetaMask for wallet connections, allowing issuers to mint certificates and verifiers to instantly validate authenticity by checking on-chain ownership and IPFS content hashes. The smart contract enforces role-based access control (only authorized issuers can mint), and the system emits events for off-chain indexing. This eliminates forged credentials and provides a transparent, auditable verification trail without centralized authorities.",
+    tagline: "Tamper-evident certificate verification on an Ethereum smart contract",
+    shortDescription: "A decentralized app that records academic certificates on an Ethereum smart contract, so anyone can verify authenticity and detect file tampering in seconds.",
+    detailedDescription: "A decentralized application for issuing, verifying and revoking academic certificate records. An authorized administrator stores certificate details and a SHA-256 fingerprint of the certificate file in a Solidity smart contract. Anyone can then verify a certificate by its ID and check an uploaded file against the stored fingerprint, without a central backend server. Paper and PDF certificates are easy to forge and slow to verify; this project provides tamper-evident records and instant public verification.",
     category: "Full Stack",
     status: "Completed",
-    featured: true,
-    year: "2025",
+    featured: false,
     accentColor: "var(--accent-lime)",
-    technologies: ["Solidity", "Ethereum (Sepolia)", "Hardhat", "IPFS (Pinata)", "React.js", "MetaMask", "Ethers.js", "Node.js/Express"],
+    technologies: ["Solidity", "Hardhat", "ethers.js", "MetaMask", "Web Crypto API", "Ethereum", "JavaScript", "HTML5", "CSS3"],
     github: "https://github.com/janhvibankar/Blockchain_certificate_verification",
     live: null,
     metrics: [
-      { label: "Network", value: "Ethereum Sepolia" },
-      { label: "Verification Time", value: "~15 sec on-chain" },
-      { label: "Smart Contract", value: "ERC-721 + Role Control" }
-    ],
-    myContribution: [
-      "Designed and deployed an ERC-721 smart contract with role-based access control (OpenZeppelin AccessControl) for authorized certificate issuance on Ethereum Sepolia.",
-      "Built the complete React frontend with MetaMask integration (Ethers.js v6) for wallet connection, certificate minting, and instant verification flows.",
-      "Integrated IPFS via Pinata for decentralized certificate document and metadata storage, ensuring content-addressed immutability.",
-      "Implemented issuer dashboard for batch certificate minting and verifier interface for one-click on-chain validation with IPFS hash cross-check."
+      { label: "Unit Tests", value: "31 Passing" },
+      { label: "Smart Contract", value: "Solidity 0.8.19" },
+      { label: "File Integrity", value: "SHA-256 Hashing" }
     ],
     keyFeatures: [
-      "ERC-721 NFT certificates with on-chain provenance and immutable ownership records.",
-      "Role-based issuer authorization using OpenZeppelin AccessControl (only whitelisted addresses can mint).",
-      "IPFS (Pinata) integration for decentralized, tamper-proof certificate document and metadata storage.",
-      "MetaMask wallet connection via Ethers.js v6 for seamless Web3 user experience.",
-      "Instant verification portal: verifiers scan QR code or enter certificate ID to validate on-chain ownership and IPFS content hash.",
-      "Event-driven architecture emitting Transfer and Issued events for off-chain indexing and analytics."
-    ],
-    challenges: [
-      "Ensuring gas-efficient batch minting for institutional issuers issuing hundreds of certificates per transaction.",
-      "Handling IPFS gateway latency and Pinata rate limits while maintaining responsive verification UX.",
-      "Designing a secure role management flow for adding/removing authorized issuers without contract upgradeability."
+      "Solidity smart contract with owner-only issuance and revocation, duplicate-ID prevention, and issued/revoked events.",
+      "Public verification by Certificate ID, returning Active, Revoked or Not Found, with full certificate details.",
+      "Client-side SHA-256 file integrity check using the Web Crypto API; a modified file is flagged as a mismatch.",
+      "Permanent revocation: a revoked certificate shows a clear revoked warning and cannot be reactivated.",
+      "MetaMask wallet connection with wrong-network detection and clear error messages.",
+      "Admin dashboard listing all issued certificates with counts.",
+      "Read-only verification that works without a connected wallet.",
+      "Automated Hardhat/Mocha/Chai test suite with 31 passing tests."
     ],
     outcomes: [
-      "Deployed and verified smart contract on Sepolia testnet with 100+ test certificates minted and verified.",
-      "Achieved sub-20-second end-to-end verification latency from wallet connect to on-chain validation result.",
-      "Delivered a production-ready dApp architecture extensible to mainnet with minimal configuration changes."
+      "31 automated smart-contract unit tests passing",
+      "Public verification works without a wallet"
     ],
     architecture: {
-      type: "Decentralized Verification & Web3 Pipeline",
+      type: "Blockchain Verification Pipeline",
       flow: [
-        "Issuer Connects MetaMask (Ethers.js v6)",
-        "Certificate Metadata & Document Uploaded to IPFS (Pinata)",
-        "Smart Contract Mint: ERC-721 safeMint with Role Check",
-        "On-Chain Event Emission (Transfer + Custom Issued Event)",
-        "Verifier Enters Certificate ID or Scans QR Code",
-        "Frontend Reads On-Chain Owner & Token URI → IPFS Hash Cross-Check"
+        "Admin connects MetaMask on the web interface",
+        "Certificate file is hashed locally with SHA-256 (Web Crypto API)",
+        "Signed issueCertificate transaction is sent through ethers.js",
+        "Smart contract checks owner, non-empty fields and duplicate ID, then stores the record and emits an event",
+        "Verifier looks up a Certificate ID through read-only contract calls (no wallet needed)",
+        "Verifier uploads the file; the browser hashes it and compares it with the on-chain hash"
+      ]
+    }
+  },
+  {
+    id: "j-smartread-pdf-summarizer",
+    title: "J-SmartRead: AI-Powered PDF Summarizer",
+    tagline: "Upload a PDF, get structured AI summaries, and ask questions with page citations",
+    shortDescription: "A full-stack web app that extracts text from PDFs, generates short, medium or detailed AI summaries with Google Gemini, and answers questions about a document with page citations.",
+    detailedDescription: "J-SmartRead is a full-stack MERN application for understanding long PDF documents. Signed-in users upload a PDF, browse the extracted text page by page, generate structured summaries at three depth levels, export them as Markdown, and ask questions about the document. Answers are generated from the most relevant excerpts and include page citations, and the assistant says so when the document does not contain enough information. Technical manuals, papers and reports are long and slow to read linearly, and generic chat tools rarely cite the source pages or keep a personal document library; this project addresses that.",
+    category: "Full Stack",
+    status: "Completed",
+    featured: false,
+    accentColor: "var(--accent-coral)",
+    technologies: ["React", "Node.js", "Express", "MongoDB", "Google Gemini API", "Tailwind CSS", "Vite", "Mongoose", "JWT"],
+    github: "https://github.com/janhvibankar/J-SmartRead-pdf_summerizer",
+    live: null,
+    metrics: [
+      { label: "Backend Tests", value: "87 Passing" },
+      { label: "Summary Modes", value: "3 Depth Levels" },
+      { label: "Upload Limit", value: "15 MB / 100 Pages" }
+    ],
+    keyFeatures: [
+      "User registration, sign-in and profile management with hashed passwords and session cookies, with sessions revoked on sign-out and password change.",
+      "PDF upload with validation of file type, size (15 MB), PDF signature and page count (100 pages), with page-by-page text extraction.",
+      "Detection of scanned, image-only PDFs, with a clear message instead of a failed summary.",
+      "Short, medium and detailed AI summaries with an executive brief, key takeaways and section breakdowns, using Google Gemini; long documents are summarized in stages.",
+      "Document Q&A that retrieves the most relevant excerpts and returns answers with page citations; it says so when the document lacks the information.",
+      "Document library with search, sorting, grid/list views, and deletion that also removes the related summaries, chats and file.",
+      "Summary export as Markdown and copy to clipboard.",
+      "Security controls including CSRF protection, rate limiting, upload concurrency limits and private file storage."
+    ],
+    architecture: {
+      type: "Document Intelligence Pipeline",
+      flow: [
+        "User uploads a PDF through the React interface",
+        "Express API validates the file and extracts text page by page",
+        "Document and extracted text are stored in MongoDB; the file is saved to private storage",
+        "Gemini generates a structured short, medium or detailed summary, saved per document",
+        "For questions, the API retrieves the most relevant excerpts and sends them with recent chat history to Gemini",
+        "The answer returns with page citations, and the conversation is saved"
       ]
     }
   }

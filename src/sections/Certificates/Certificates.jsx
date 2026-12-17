@@ -53,7 +53,7 @@ export const Certificates = ({ onSelectCertificate, onViewAllCertificates }) => 
               playSound('click');
               onViewAllCertificates();
             }}
-            className="btn-ghost"
+            className="btn-ghost touch-lg"
             style={{
               display: 'inline-flex',
               alignItems: 'center',
@@ -74,7 +74,7 @@ export const Certificates = ({ onSelectCertificate, onViewAllCertificates }) => 
           className="certificates-grid"
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(3, 1fr)',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))',
             gap: '1.25rem',
             marginBottom: '2.5rem'
           }}
@@ -92,9 +92,19 @@ export const Certificates = ({ onSelectCertificate, onViewAllCertificates }) => 
                 transition={{ duration: 0.4, delay: idx * 0.08 }}
                 className="card-editorial"
                 data-cursor="explore"
+                role="button"
+                tabIndex={0}
+                aria-label={`View details for ${cert.title}`}
                 onClick={() => {
                   playSound('click');
                   onSelectCertificate(cert);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    playSound('click');
+                    onSelectCertificate(cert);
+                  }
                 }}
                 onMouseEnter={() => {
                   playSound('hover');
@@ -293,6 +303,16 @@ export const Certificates = ({ onSelectCertificate, onViewAllCertificates }) => 
 
         {/* View All Certifications Banner */}
         <div
+          role="button"
+          tabIndex={0}
+          aria-label="Explore Complete Certification Gallery"
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              playSound('click');
+              onViewAllCertificates();
+            }
+          }}
           onClick={() => {
             playSound('click');
             onViewAllCertificates();
@@ -354,7 +374,7 @@ export const Certificates = ({ onSelectCertificate, onViewAllCertificates }) => 
           </div>
 
           <div
-            className="btn-primary"
+            className="btn-primary touch-lg"
             style={{
               padding: '0.65rem 1.4rem',
               fontSize: '0.86rem',

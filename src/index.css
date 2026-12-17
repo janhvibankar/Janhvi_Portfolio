@@ -166,6 +166,7 @@ button {
   padding-top: clamp(2.75rem, 4.5vw, 4.75rem);
   padding-bottom: clamp(2.75rem, 4.5vw, 4.75rem);
   z-index: 2;
+  scroll-margin-top: 5rem;
 }
 
 .hairline-divider {
@@ -402,5 +403,83 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   TOUCH TARGETS — guarantee at least 44×44px on narrow screens.
+   Desktop styles above are untouched; these rules only apply ≤860px and use
+   !important because the small paddings/sizes live in inline styles.
+   ========================================================================== */
+@media (max-width: 860px) {
+  .btn-primary, .btn-secondary, .btn-ghost, .btn-lime {
+    min-height: 44px !important;
+    min-width: 44px !important;
+  }
+  .touch-lg { min-height: 44px !important; }
+  .touch-pad { padding-top: 0.8rem !important; padding-bottom: 0.8rem !important; }
+  button[class*="badge-tech"], a[class*="badge-tech"] {
+    min-height: 44px !important;
+  }
+  .icon-btn-lg {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .contact-link-lg {
+    display: inline-flex !important;
+    min-height: 44px !important;
+    align-items: center !important;
+    padding-top: 0.55rem !important;
+    padding-bottom: 0.55rem !important;
+    margin-top: -0.55rem !important;
+    margin-bottom: -0.55rem !important;
+  }
+  .hero-social-link {
+    min-height: 44px !important;
+  }
+}
+
+/* ==========================================================================
+   HOVER FALLBACKS — on touch devices nothing important may depend on hover.
+   All CSS hover effects in this file are decorative (lift / tint), so here
+   they are simply suppressed; the resting state remains fully usable.
+   ========================================================================== */
+@media (hover: none) {
+  .card-editorial:hover,
+  .card-editorial-accent:hover {
+    transform: none !important;
+    border-color: var(--border-hairline) !important;
+    box-shadow: none !important;
+  }
+  .badge-tech:hover {
+    border-color: var(--border-hairline) !important;
+    color: inherit !important;
+    background-color: var(--badge-bg) !important;
+  }
+  .btn-primary:hover {
+    background-color: var(--accent-cobalt) !important;
+    transform: none !important;
+    box-shadow: var(--shadow-sm) !important;
+  }
+  .btn-lime:hover {
+    transform: none !important;
+    filter: none !important;
+  }
+  .btn-secondary:hover {
+    background-color: var(--bg-card) !important;
+    border-color: var(--border-hairline) !important;
+    transform: none !important;
+  }
+  .btn-ghost:hover {
+    background-color: transparent !important;
+    border-color: transparent !important;
+  }
+  .certifications-page .card-editorial:hover {
+    transform: none !important;
   }
 }

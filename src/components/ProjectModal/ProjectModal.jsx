@@ -77,8 +77,10 @@ export const ProjectModal = ({ project, onClose }) => {
               position: 'absolute',
               top: '1.25rem',
               right: '1.25rem',
-              width: '38px',
-              height: '38px',
+              width: '44px',
+              height: '44px',
+              minWidth: '44px',
+              minHeight: '44px',
               borderRadius: 'var(--radius-full)',
               backgroundColor: 'var(--badge-bg)',
               border: '1px solid var(--border-hairline)',
@@ -95,18 +97,7 @@ export const ProjectModal = ({ project, onClose }) => {
           {/* Header Metadata */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.85rem', flexWrap: 'wrap' }}>
             <span className="badge-tech badge-cobalt">{project.category}</span>
-            {project.placeholder ? (
-              <span
-                style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '0.74rem',
-                  color: 'var(--text-muted)',
-                  fontWeight: 600
-                }}
-              >
-                • Placeholder
-              </span>
-            ) : project.status !== 'Completed' ? (
+            {project.status !== 'Completed' ? (
               <span
                 style={{
                   fontFamily: 'var(--font-mono)',
@@ -438,7 +429,7 @@ export const ProjectModal = ({ project, onClose }) => {
                   href={project.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-secondary"
+                  className="btn-secondary touch-lg"
                   style={{ fontSize: '0.86rem', padding: '0.65rem 1.25rem' }}
                 >
                   <Github size={15} />
@@ -450,7 +441,7 @@ export const ProjectModal = ({ project, onClose }) => {
                   href={project.live}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-primary"
+                  className="btn-primary touch-lg"
                   style={{ fontSize: '0.86rem', padding: '0.65rem 1.25rem' }}
                 >
                   <ExternalLink size={15} />
@@ -464,7 +455,7 @@ export const ProjectModal = ({ project, onClose }) => {
                 playSound('click');
                 onClose();
               }}
-              className="btn-ghost"
+              className="btn-ghost touch-lg"
               style={{ fontSize: '0.85rem' }}
             >
               Close

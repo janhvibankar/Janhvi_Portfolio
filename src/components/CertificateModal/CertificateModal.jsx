@@ -475,7 +475,7 @@ export const CertificateModal = ({ certificate, onClose }) => {
                   download
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-primary"
+                  className="btn-primary touch-lg"
                   onClick={() => playSound('click')}
                   style={{ fontSize: '0.82rem', padding: '0.55rem 1rem' }}
                 >
@@ -490,7 +490,7 @@ export const CertificateModal = ({ certificate, onClose }) => {
                   href={certificate.verifyUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-ghost"
+                  className="btn-ghost touch-lg"
                   onClick={() => playSound('click')}
                   style={{
                     fontSize: '0.82rem',
@@ -509,7 +509,7 @@ export const CertificateModal = ({ certificate, onClose }) => {
                 playSound('click');
                 onClose();
               }}
-              className="btn-ghost"
+              className="btn-ghost touch-lg"
               style={{ fontSize: '0.82rem', padding: '0.55rem 1.25rem' }}
             >
               Close

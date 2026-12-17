@@ -105,9 +105,6 @@ export const Experience = () => {
                         fontWeight: 700,
                         color: 'var(--text-primary)',
                         marginBottom: '0.1rem',
-                        overflow: 'hidden',
-                        textOverflow: 'ellipsis',
-                        whiteSpace: 'nowrap',
                       }}
                     >
                       {item.role}

@@ -103,10 +103,11 @@ export const Contact = ({ onOpenResume }) => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          style={{ marginBottom: 'clamp(3rem, 5vw, 5rem)', textAlign: 'center', position: 'relative' }}
+          style={{ marginBottom: 'clamp(3rem, 5vw, 5rem)', textAlign: 'center', position: 'relative', overflow: 'hidden' }}
         >
           {/* Background decorative text */}
           <div
+            aria-hidden="true"
             style={{
               position: 'absolute',
               top: '50%',
@@ -241,6 +242,7 @@ export const Contact = ({ onOpenResume }) => {
                     </div>
                     <a
                       href={`mailto:${profileData.contact.email}`}
+                      className="contact-link-lg"
                       style={{
                         fontFamily: 'var(--font-sans)',
                         fontWeight: 600,
@@ -254,7 +256,7 @@ export const Contact = ({ onOpenResume }) => {
                 </div>
                 <button
                   onClick={handleCopyEmail}
-                  className="badge-tech"
+                  className="badge-tech touch-pad"
                   style={{
                     padding: '0.4rem 0.75rem',
                     fontSize: '0.72rem',
@@ -309,6 +311,7 @@ export const Contact = ({ onOpenResume }) => {
                 </div>
                 <a
                   href={`tel:${profileData.contact.phone}`}
+                  className="contact-link-lg"
                   style={{
                     fontFamily: 'var(--font-sans)',
                     fontWeight: 600,
@@ -418,7 +421,7 @@ export const Contact = ({ onOpenResume }) => {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-secondary"
+                  className="btn-secondary touch-lg"
                   style={{ fontSize: '0.84rem', padding: '0.65rem 1.2rem' }}
                   onClick={() => playSound('click')}
                 >
@@ -428,7 +431,7 @@ export const Contact = ({ onOpenResume }) => {
               ))}
               <button
                 onClick={() => { playSound('click'); onOpenResume(); }}
-                className="btn-secondary"
+                className="btn-secondary touch-lg"
                 style={{ fontSize: '0.84rem', padding: '0.65rem 1.2rem' }}
               >
                 <FileText size={15} />
@@ -517,7 +520,7 @@ export const Contact = ({ onOpenResume }) => {
               <div
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(180px, 100%), 1fr))',
                   gap: '0.85rem',
                   marginBottom: '0.85rem',
                 }}
@@ -661,7 +664,7 @@ export const Contact = ({ onOpenResume }) => {
             </span>
             <button
               onClick={scrollToTop}
-              className="badge-tech"
+              className="badge-tech touch-pad"
               style={{ padding: '0.4rem 0.85rem' }}
               title="Back to top"
             >

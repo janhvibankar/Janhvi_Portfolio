@@ -172,7 +172,7 @@ export const Achievements = ({ onSelectProjectById }) => {
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
                           <button
                             onClick={handleCelebrate}
-                            className="btn-lime"
+                            className="btn-lime touch-pad"
                             style={{ fontSize: '0.7rem', padding: '0.35rem 0.7rem' }}
                           >
                             <Sparkles size={11} />
@@ -180,7 +180,7 @@ export const Achievements = ({ onSelectProjectById }) => {
                           </button>
                           <button
                             onClick={() => { playSound('click'); onSelectProjectById(ach.relatedProjectId); }}
-                            className="btn-secondary"
+                            className="btn-secondary touch-pad"
                             style={{ fontSize: '0.7rem', padding: '0.35rem 0.7rem' }}
                           >
                             <span>Inspect Project</span>
@@ -214,7 +214,7 @@ export const Achievements = ({ onSelectProjectById }) => {
                               <div
                                 style={{
                                   fontFamily: 'var(--font-mono)',
-                                  fontSize: '0.54rem',
+                                  fontSize: '0.72rem',
                                   color: 'var(--text-muted)',
                                   textTransform: 'uppercase',
                                   marginTop: '0.1rem',

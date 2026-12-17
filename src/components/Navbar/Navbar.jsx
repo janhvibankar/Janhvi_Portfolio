@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, FileText, Volume2, VolumeX, ArrowUpRight, ArrowLeft } from 'lucide-react';
 import { ThemeToggle } from '../ThemeToggle/ThemeToggle';
@@ -19,6 +19,8 @@ export const Navbar = ({ onOpenResume, currentView = 'home', onNavigateHome, onN
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { soundEnabled, toggleSound, playSound } = useSound();
+  const drawerRef = useRef(null);
+  const menuButtonRef = useRef(null);
 
   useEffect(() => {
     if (currentView !== 'home') return;
@@ -47,17 +49,36 @@ export const Navbar = ({ onOpenResume, currentView = 'home', onNavigateHome, onN
     return () => window.removeEventListener('scroll', handleScroll);
   }, [currentView]);
 
-  // Prevent background scrolling when mobile menu is open
+  // Prevent background scrolling when mobile menu is open; Escape + outside tap/click close.
+  // Cleanup restores body overflow and removes all listeners on close and on unmount.
   useEffect(() => {
     if (mobileMenuOpen) {
       document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
+      const handleEscape = (e) => {
+        if (e.key === 'Escape') {
+          playSound('click');
+          setMobileMenuOpen(false);
+        }
+      };
+      const handleOutside = (e) => {
+        const target = e.target;
+        const inDrawer = drawerRef.current && drawerRef.current.contains(target);
+        const inToggle = menuButtonRef.current && menuButtonRef.current.contains(target);
+        if (!inDrawer && !inToggle) {
+          setMobileMenuOpen(false);
+        }
+      };
+      window.addEventListener('keydown', handleEscape);
+      document.addEventListener('mousedown', handleOutside);
+      document.addEventListener('touchstart', handleOutside, { passive: true });
+      return () => {
+        document.body.style.overflow = '';
+        window.removeEventListener('keydown', handleEscape);
+        document.removeEventListener('mousedown', handleOutside);
+        document.removeEventListener('touchstart', handleOutside);
+      };
     }
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [mobileMenuOpen]);
+  }, [mobileMenuOpen, playSound]);
 
   const handleNavClick = (e, href) => {
     e.preventDefault();
@@ -179,8 +200,9 @@ export const Navbar = ({ onOpenResume, currentView = 'home', onNavigateHome, onN
           </a>
 
           {/* Desktop Navigation Links */}
-          <div
+          <nav
             className="nav-links-desktop"
+            aria-label="Main navigation"
             style={{
               display: 'flex',
               alignItems: 'center',
@@ -262,7 +284,7 @@ export const Navbar = ({ onOpenResume, currentView = 'home', onNavigateHome, onN
                 );
               })
             )}
-          </div>
+          </nav>
 
           {/* Actions: Sound, Theme, Resume, Mobile Menu Toggle */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
@@ -274,8 +296,10 @@ export const Navbar = ({ onOpenResume, currentView = 'home', onNavigateHome, onN
               title={soundEnabled ? 'Mute audio' : 'Enable sound effects'}
               aria-label={soundEnabled ? 'Mute audio' : 'Enable sound effects'}
               style={{
-                width: '36px',
-                height: '36px',
+                width: '44px',
+                height: '44px',
+                minWidth: '44px',
+                minHeight: '44px',
                 borderRadius: 'var(--radius-full)',
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -312,15 +336,20 @@ export const Navbar = ({ onOpenResume, currentView = 'home', onNavigateHome, onN
 
             {/* Mobile Hamburger Toggle */}
             <button
+              ref={menuButtonRef}
               className="mobile-menu-btn"
               onClick={() => {
                 playSound('click');
                 setMobileMenuOpen(!mobileMenuOpen);
               }}
               aria-label="Toggle menu"
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-nav-drawer"
               style={{
-                width: '36px',
-                height: '36px',
+                width: '44px',
+                height: '44px',
+                minWidth: '44px',
+                minHeight: '44px',
                 borderRadius: 'var(--radius-full)',
                 display: 'none',
                 alignItems: 'center',
@@ -340,10 +369,15 @@ export const Navbar = ({ onOpenResume, currentView = 'home', onNavigateHome, onN
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
+            ref={drawerRef}
+            id="mobile-nav-drawer"
             initial={{ opacity: 0, y: -15 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -15 }}
             transition={{ duration: 0.28 }}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation menu"
             style={{
               position: 'fixed',
               inset: 0,

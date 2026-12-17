@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, Sparkles, LayoutGrid, Zap, Star } from 'lucide-react';
+import { ArrowUpRight, Sparkles, LayoutGrid, Zap } from 'lucide-react';
 import { projectsData } from '../../data/projects';
 import { SectionHeader } from '../../components/SectionHeader/SectionHeader';
 import { useSound } from '../../context/SoundContext';
@@ -27,13 +27,22 @@ export const Projects = ({ onSelectProject, onExploreAll }) => {
           className="projects-grid"
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(2, 1fr)',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
             gap: '1rem',
           }}
         >
           {featuredProjects.map((project, idx) => (
             <motion.article
               key={project.id}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  playSound('click');
+                  onSelectProject(project);
+                }
+              }}
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.3, delay: idx * 0.03 }}
@@ -71,7 +80,7 @@ export const Projects = ({ onSelectProject, onExploreAll }) => {
               </div>
 
               <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.25rem' }}>
-                <span style={{ fontSize: '0.65rem', display: 'flex', alignItems: 'center', gap: '0.2rem', color: 'var(--accent-cobalt)', fontWeight: 600 }}>
+                <span style={{ fontSize: '0.65rem', display: 'flex', alignItems: 'center', gap: '0.2rem', color: 'var(--accent-cobalt)', fontWeight: 600, width: '100%' }}>
                   View <ArrowUpRight size={10} />
                 </span>
               </div>
@@ -79,53 +88,18 @@ export const Projects = ({ onSelectProject, onExploreAll }) => {
           ))}
         </div>
 
-        {/* Placeholder notice if fewer than 4 featured */}
-        {featuredProjects.length < 4 && (
-          <div style={{ marginTop: '1rem' }}>
-            {Array.from({ length: 4 - featuredProjects.length }).map((_, i) => (
-              <motion.div
-                key={`placeholder-${i}`}
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.3, delay: (featuredProjects.length + i) * 0.03 }}
-                className="card-editorial"
-                style={{
-                  padding: '1rem',
-                  borderRadius: 'var(--radius-md)',
-                  border: '1px dashed var(--border-hairline)',
-                  backgroundColor: 'var(--bg-card-subtle)',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '0.5rem',
-                  height: '100%',
-                  opacity: 0.5
-                }}
-              >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span className="badge-tech" style={{ fontSize: '0.55rem', padding: '0.15rem 0.4rem', opacity: 0.5 }}>Placeholder</span>
-                  <Star size={10} style={{ color: 'var(--text-muted)', opacity: 0.5 }} />
-                </div>
-                <h3 style={{ fontSize: '0.95rem', fontWeight: 700, margin: 0, color: 'var(--text-muted)' }}>Coming Soon</h3>
-                <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', margin: 0, lineHeight: 1.4 }}>Future project showcase slot</p>
-              </motion.div>
-            ))}
-          </div>
-        )}
 
         {/* Explore All Button */}
         <div style={{ textAlign: 'center', marginTop: '2.5rem' }}>
           <button
             onClick={() => { playSound('click'); onExploreAll(); }}
             className="btn-primary"
-            style={{ fontSize: '0.85rem', padding: '0.6rem 1.5rem', display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
+            style={{ fontSize: '0.85rem', padding: '0.85rem 1.75rem', minHeight: '44px', display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
           >
             <Zap size={16} />
             <span>Explore All Projects</span>
             <LayoutGrid size={16} />
           </button>
-          <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.75rem', fontFamily: 'var(--font-mono)' }}>
-            {projectsData.filter(p => !p.placeholder).length} real projects & {projectsData.filter(p => p.placeholder).length} placeholders
-          </p>
         </div>
 
         <style>{`

@@ -9,7 +9,9 @@ export const NetworkBackground = () => {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    const isCoarse = window.matchMedia('(pointer: coarse)').matches;
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const shouldPause = isCoarse || prefersReduced;
 
     let width = 0;
     let height = 0;
@@ -18,7 +20,8 @@ export const NetworkBackground = () => {
     let rafId = null;
     let running = true;
 
-    const nodeCount = () => (window.innerWidth < 768 ? 25 : 60);
+    const nodeCount = () => (window.innerWidth < 768 ? 20 : 60);
+    const maxDistForWidth = () => (window.innerWidth < 768 ? 90 : 130);
 
     const buildNodes = () => {
       const n = nodeCount();
@@ -27,8 +30,8 @@ export const NetworkBackground = () => {
         arr.push({
           x: Math.random() * width,
           y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.18,
-          vy: (Math.random() - 0.5) * 0.18,
+          vx: shouldPause ? 0 : (Math.random() - 0.5) * 0.18,
+          vy: shouldPause ? 0 : (Math.random() - 0.5) * 0.18,
           r: 0.9 + Math.random() * 1.2,
         });
       }
@@ -45,7 +48,7 @@ export const NetworkBackground = () => {
       canvas.style.height = height + 'px';
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       nodes = buildNodes();
-      if (prefersReduced) drawStatic();
+      if (shouldPause) drawStatic();
     };
 
     let resizeTimer = null;
@@ -56,7 +59,7 @@ export const NetworkBackground = () => {
 
     const drawStatic = () => {
       ctx.clearRect(0, 0, width, height);
-      const maxDist = 130;
+      const maxDist = maxDistForWidth();
       // lines
       ctx.lineWidth = 0.6;
       for (let i = 0; i < nodes.length; i++) {
@@ -86,7 +89,7 @@ export const NetworkBackground = () => {
     const tick = () => {
       if (!running) return;
       ctx.clearRect(0, 0, width, height);
-      const maxDist = 130;
+      const maxDist = maxDistForWidth();
       // update
       for (const n of nodes) {
         n.x += n.vx;
@@ -128,12 +131,12 @@ export const NetworkBackground = () => {
         rafId = null;
       } else {
         running = true;
-        if (!prefersReduced) rafId = requestAnimationFrame(tick);
+        if (!shouldPause) rafId = requestAnimationFrame(tick);
       }
     };
 
     resize();
-    if (prefersReduced) {
+    if (shouldPause) {
       drawStatic();
     } else {
       rafId = requestAnimationFrame(tick);

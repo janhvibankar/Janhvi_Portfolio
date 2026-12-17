@@ -70,6 +70,15 @@ export const Skills = () => {
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.4, delay: idx * 0.05 }}
                 className="card-editorial"
+                role="button"
+                tabIndex={0}
+                aria-label={`View ${group.category} skills`}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    handleCategoryClick(group);
+                  }
+                }}
                 onClick={() => handleCategoryClick(group)}
                 onMouseEnter={() => playSound('hover')}
                 whileHover={{ y: -3, borderColor: meta.accent, boxShadow: 'var(--shadow-cobalt)' }}
@@ -261,7 +270,8 @@ export const Skills = () => {
                   </div>
                   <button
                     onClick={closeModal}
-                    className="btn-ghost"
+                    className="btn-ghost icon-btn-lg"
+                    aria-label="Close skills"
                     style={{
                       width: '32px',
                       height: '32px',

@@ -94,7 +94,7 @@ export const ResumeModal = ({ isOpen, onClose }) => {
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
               <button
                 onClick={handlePrint}
-                className="btn-secondary"
+                className="btn-secondary touch-lg"
                 style={{ padding: '0.4rem 0.8rem', fontSize: '0.8rem' }}
                 title="Print / Save as PDF"
               >
@@ -105,7 +105,7 @@ export const ResumeModal = ({ isOpen, onClose }) => {
               <a
                 href="./resume.pdf"
                 download="Janhvi_Bankar_Resume.pdf"
-                className="btn-primary"
+                className="btn-primary touch-lg"
                 style={{ padding: '0.4rem 0.95rem', fontSize: '0.8rem' }}
                 onClick={() => playSound('click')}
               >
@@ -118,6 +118,7 @@ export const ResumeModal = ({ isOpen, onClose }) => {
                   playSound('click');
                   onClose();
                 }}
+                className="icon-btn-lg"
                 style={{
                   width: '34px',
                   height: '34px',

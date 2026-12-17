@@ -72,7 +72,7 @@ export const CertificationsPage = ({ onBackToHome, onSelectCertificate }) => {
               playSound('click');
               onBackToHome();
             }}
-            className="btn-ghost"
+            className="btn-ghost touch-lg"
             style={{
               display: 'inline-flex',
               alignItems: 'center',
@@ -171,6 +171,7 @@ export const CertificationsPage = ({ onBackToHome, onSelectCertificate }) => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by certificate title, issuer (IIT, Infosys, Cisco), or technology..."
+              aria-label="Search certificates"
               style={{
                 width: '100%',
                 padding: '0.85rem 2.8rem 0.85rem 2.8rem',
@@ -187,9 +188,11 @@ export const CertificationsPage = ({ onBackToHome, onSelectCertificate }) => {
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
+                className="icon-btn-lg"
+                aria-label="Clear search"
                 style={{
                   position: 'absolute',
-                  right: '1rem',
+                  right: '0.5rem',
                   top: '50%',
                   transform: 'translateY(-50%)',
                   background: 'none',
@@ -230,7 +233,7 @@ export const CertificationsPage = ({ onBackToHome, onSelectCertificate }) => {
                     playSound('click');
                     setActiveCategory(category);
                   }}
-                  className="badge-tech"
+                  className="badge-tech touch-pad"
                   style={{
                     padding: '0.45rem 0.95rem',
                     fontSize: '0.8rem',
@@ -282,7 +285,7 @@ export const CertificationsPage = ({ onBackToHome, onSelectCertificate }) => {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fill, minmax(min(320px, 100%), 1fr))',
               gap: '1.5rem'
             }}
           >
@@ -301,6 +304,16 @@ export const CertificationsPage = ({ onBackToHome, onSelectCertificate }) => {
                     transition={{ duration: 0.35, delay: idx * 0.04 }}
                     className="card-editorial"
                     data-cursor="explore"
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`View details for ${cert.title}`}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        playSound('click');
+                        onSelectCertificate(cert);
+                      }
+                    }}
                     onClick={() => {
                       playSound('click');
                       onSelectCertificate(cert);

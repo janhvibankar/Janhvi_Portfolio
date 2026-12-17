@@ -50,10 +50,12 @@ export const ProjectsPage = ({ onBackToHome, onSelectProject }) => {
 
   // Add filter category to each project
   const projectsWithFilterCategory = useMemo(() => {
-    return projectsData.map(project => ({
-      ...project,
-      filterCategory: project.placeholder ? 'Other' : getFilterCategory(project.category)
-    }));
+    return projectsData
+      .filter(project => !project.placeholder)
+      .map(project => ({
+        ...project,
+        filterCategory: getFilterCategory(project.category)
+      }));
   }, []);
 
   // Filtered projects
@@ -100,7 +102,7 @@ export const ProjectsPage = ({ onBackToHome, onSelectProject }) => {
               playSound('click');
               onBackToHome();
             }}
-            className="btn-ghost"
+            className="btn-ghost touch-lg"
             style={{
               display: 'inline-flex',
               alignItems: 'center',
@@ -114,10 +116,6 @@ export const ProjectsPage = ({ onBackToHome, onSelectProject }) => {
           </button>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <span className="badge-tech badge-cobalt" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.78rem' }}>
-              <Sparkles size={13} />
-              <span>{projectsData.filter(p => !p.placeholder).length} Real Projects &nbsp;•&nbsp; {projectsData.filter(p => p.placeholder).length} Placeholders</span>
-            </span>
           </div>
         </div>
 
@@ -198,6 +196,7 @@ export const ProjectsPage = ({ onBackToHome, onSelectProject }) => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by project title, technology (React, Flutter, YOLO, FastAPI), or description..."
+              aria-label="Search projects"
               style={{
                 width: '100%',
                 padding: '0.85rem 2.8rem 0.85rem 2.8rem',
@@ -214,9 +213,11 @@ export const ProjectsPage = ({ onBackToHome, onSelectProject }) => {
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
+                className="icon-btn-lg"
+                aria-label="Clear search"
                 style={{
                   position: 'absolute',
-                  right: '1rem',
+                  right: '0.5rem',
                   top: '50%',
                   transform: 'translateY(-50%)',
                   background: 'none',
@@ -257,7 +258,7 @@ export const ProjectsPage = ({ onBackToHome, onSelectProject }) => {
                     playSound('click');
                     setActiveCategory(category);
                   }}
-                  className="badge-tech"
+                  className="badge-tech touch-pad"
                   style={{
                     padding: '0.45rem 0.95rem',
                     fontSize: '0.8rem',
@@ -298,7 +299,7 @@ export const ProjectsPage = ({ onBackToHome, onSelectProject }) => {
             color: 'var(--text-muted)'
           }}
         >
-          <span>Showing {filteredProjects.length} of {projectsData.length} projects</span>
+          <span>Showing {filteredProjects.length} projects</span>
           {activeCategory !== 'All' && (
             <span>Filtered by: <strong style={{ color: 'var(--accent-cobalt)' }}>{activeCategory}</strong></span>
           )}
@@ -309,7 +310,7 @@ export const ProjectsPage = ({ onBackToHome, onSelectProject }) => {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fill, minmax(min(320px, 100%), 1fr))',
               gap: '1.5rem'
             }}
           >
@@ -317,7 +318,6 @@ export const ProjectsPage = ({ onBackToHome, onSelectProject }) => {
               {filteredProjects.map((project, idx) => {
                 const accent = ACCENTS[idx % ACCENTS.length];
                 const isHovered = hoveredId === project.id;
-                const isPlaceholder = project.placeholder === true;
 
                 return (
                   <motion.div
@@ -328,12 +328,18 @@ export const ProjectsPage = ({ onBackToHome, onSelectProject }) => {
                     exit={{ opacity: 0, scale: 0.95 }}
                     transition={{ duration: 0.35, delay: idx * 0.04 }}
                     className="card-editorial"
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`View details for ${project.title}`}
                     data-cursor="explore"
-                    onClick={() => {
-                      if (isPlaceholder) {
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
                         playSound('click');
-                        return; // Don't open modal for placeholders
+                        onSelectProject(project);
                       }
+                    }}
+                    onClick={() => {
                       playSound('click');
                       onSelectProject(project);
                     }}
@@ -343,7 +349,7 @@ export const ProjectsPage = ({ onBackToHome, onSelectProject }) => {
                     }}
                     onMouseLeave={() => setHoveredId(null)}
                     style={{
-                      cursor: isPlaceholder ? 'not-allowed' : 'pointer',
+                      cursor: 'pointer',
                       display: 'flex',
                       flexDirection: 'column',
                       overflow: 'hidden',
@@ -352,7 +358,7 @@ export const ProjectsPage = ({ onBackToHome, onSelectProject }) => {
                       boxShadow: isHovered ? `0 16px 36px ${accent.bg}` : 'none',
                       transition: 'all var(--transition-normal)',
                       backgroundColor: 'var(--bg-card)',
-                      opacity: isPlaceholder ? 0.6 : 1,
+                      opacity: 1,
                       minHeight: 'auto'
                     }}
                   >
@@ -361,7 +367,7 @@ export const ProjectsPage = ({ onBackToHome, onSelectProject }) => {
                       style={{
                         position: 'relative',
                         height: '190px',
-                        backgroundColor: isPlaceholder ? 'var(--bg-card-subtle)' : project.accentColor ? `${project.accentColor}15` : 'var(--bg-card-subtle)',
+                        backgroundColor: project.accentColor ? `${project.accentColor}15` : 'var(--bg-card-subtle)',
                         overflow: 'hidden',
                         display: 'flex',
                         alignItems: 'center',
@@ -369,11 +375,7 @@ export const ProjectsPage = ({ onBackToHome, onSelectProject }) => {
                         borderBottom: '1px solid var(--border-hairline)'
                       }}
                     >
-                      {isPlaceholder ? (
-                        <div style={{ textAlign: 'center', color: 'var(--text-muted)' }}>
-                          <Star size={24} style={{ opacity: 0.4 }} />
-                        </div>
-                      ) : project.architecture && project.architecture.flow ? (
+                      {project.architecture && project.architecture.flow ? (
                         <div style={{
                           display: 'flex',
                           flexDirection: 'column',
@@ -453,15 +455,10 @@ export const ProjectsPage = ({ onBackToHome, onSelectProject }) => {
                         <span className={`badge-tech ${accent.badge}`} style={{ fontSize: '0.7rem' }}>
                           {project.category}
                         </span>
-                        {project.featured && !isPlaceholder && (
+                        {project.featured && (
                           <span className="badge-tech badge-coral" style={{ fontSize: '0.65rem', display: 'flex', alignItems: 'center', gap: '0.2rem' }}>
                             <Sparkles size={10} />
                             <span>Featured</span>
-                          </span>
-                        )}
-                        {isPlaceholder && (
-                          <span className="badge-tech" style={{ fontSize: '0.65rem', backgroundColor: 'var(--badge-bg)', color: 'var(--text-muted)', borderColor: 'var(--border-hairline)' }}>
-                            Placeholder
                           </span>
                         )}
                       </div>
@@ -499,7 +496,7 @@ export const ProjectsPage = ({ onBackToHome, onSelectProject }) => {
                           fontFamily: 'var(--font-sans)',
                           fontSize: '1.08rem',
                           fontWeight: 700,
-                          color: isPlaceholder ? 'var(--text-muted)' : 'var(--text-primary)',
+                          color: 'var(--text-primary)',
                           marginBottom: '0.6rem',
                           lineHeight: 1.35,
                           overflowWrap: 'break-word',
@@ -507,7 +504,7 @@ export const ProjectsPage = ({ onBackToHome, onSelectProject }) => {
                         }}
                       >
                         {project.title}
-                        {project.featured && !isPlaceholder && (
+                        {project.featured && (
                           <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.2rem', marginLeft: '0.5rem' }}>
                             <Sparkles size={12} style={{ color: 'var(--accent-coral)' }} />
                           </span>
@@ -518,7 +515,7 @@ export const ProjectsPage = ({ onBackToHome, onSelectProject }) => {
                         style={{
                           fontSize: '0.84rem',
                           lineHeight: 1.55,
-                          color: isPlaceholder ? 'var(--text-muted)' : 'var(--text-secondary)',
+                          color: 'var(--text-secondary)',
                           marginBottom: '1rem',
                           display: '-webkit-box',
                           WebkitLineClamp: 2,
@@ -574,17 +571,7 @@ export const ProjectsPage = ({ onBackToHome, onSelectProject }) => {
                           marginTop: 'auto'
                         }}
                       >
-                        {project.placeholder ? (
-                          <span
-                            style={{
-                              fontFamily: 'var(--font-mono)',
-                              fontSize: '0.68rem',
-                              color: 'var(--text-muted)',
-                            }}
-                          >
-                            Placeholder
-                          </span>
-                        ) : project.status !== 'Completed' ? (
+                        {project.status !== 'Completed' ? (
                           <span
                             style={{
                               fontFamily: 'var(--font-mono)',
@@ -607,22 +594,22 @@ export const ProjectsPage = ({ onBackToHome, onSelectProject }) => {
                           </span>
                         ) : null}
 
-                        {!isPlaceholder && (
-                          <span
-                            style={{
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              gap: '0.35rem',
-                              fontFamily: 'var(--font-sans)',
-                              fontSize: '0.82rem',
-                              fontWeight: 700,
-                              color: accent.text
-                            }}
-                          >
-                            <span>View Details</span>
-                            <ArrowUpRight size={13} />
-                          </span>
-                        )}
+                        <span
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '0.35rem',
+                            minHeight: '44px',
+                            padding: '0.55rem 0.75rem',
+                            fontFamily: 'var(--font-sans)',
+                            fontSize: '0.82rem',
+                            fontWeight: 700,
+                            color: accent.text
+                          }}
+                        >
+                          <span>View Details</span>
+                          <ArrowUpRight size={13} />
+                        </span>
                       </div>
                     </div>
                   </motion.div>

@@ -267,6 +267,7 @@ export const projectsData = [
     category: "Full Stack",
     status: "Completed",
     featured: false,
+    year: "2025",
     accentColor: "var(--accent-lime)",
     technologies: ["Java SE 23", "Swing", "JDBC", "MySQL 8.0", "PBKDF2"],
     github: "https://github.com/janhvibankar/LibraryManagementSystem",
@@ -320,9 +321,9 @@ export const projectsData = [
     category: "Mobile Apps",
     status: "Completed",
     featured: false,
-    year: "2024",
+    year: "2026",
     accentColor: "var(--accent-lavender)",
-    technologies: ["Flutter", "Dart", "Firebase", "Google Maps API", "Cloud Functions"],
+    technologies: ["Flutter", "Dart", "Firebase", "Cloud Functions"],
     github: null,
     live: "https://play.google.com/store/apps/details?id=com.oysterkode.kagwad",
     keyFeatures: [
@@ -333,6 +334,8 @@ export const projectsData = [
       "Push notifications via Firebase Cloud Functions.",
       "Guest-first sign-in and transactional engagement features like likes and deep linking."
     ],
+    challenges: [],
+    freelance: true,
     notes: [
       "TODO: Add project screenshots (1200x800px): Home Feed, Directory, News Detail."
     ]
@@ -362,6 +365,7 @@ export const projectsData = [
     category: "Full Stack",
     status: "Completed",
     featured: false,
+    year: "2026",
     accentColor: "var(--accent-lime)",
     technologies: ["Solidity", "Hardhat", "ethers.js", "MetaMask", "Web Crypto API", "Ethereum", "JavaScript", "HTML5", "CSS3"],
     github: "https://github.com/janhvibankar/Blockchain_certificate_verification",
@@ -380,6 +384,11 @@ export const projectsData = [
       "Admin dashboard listing all issued certificates with counts.",
       "Read-only verification that works without a connected wallet.",
       "Automated Hardhat/Mocha/Chai test suite with 31 passing tests."
+    ],
+    challenges: [
+      "Ensuring gas-efficient contract design for on-chain storage of certificate metadata and file fingerprints.",
+      "Handling MetaMask network switching and providing clear UX for wrong-network detection.",
+      "Building client-side SHA-256 hashing in-browser without backend dependency for file integrity verification."
     ],
     outcomes: [
       "31 automated smart-contract unit tests passing",
@@ -406,6 +415,7 @@ export const projectsData = [
     category: "Full Stack",
     status: "Completed",
     featured: false,
+    year: "2026",
     accentColor: "var(--accent-coral)",
     technologies: ["React", "Node.js", "Express", "MongoDB", "Google Gemini API", "Tailwind CSS", "Vite", "Mongoose", "JWT"],
     github: "https://github.com/janhvibankar/J-SmartRead-pdf_summerizer",
@@ -424,6 +434,11 @@ export const projectsData = [
       "Document library with search, sorting, grid/list views, and deletion that also removes the related summaries, chats and file.",
       "Summary export as Markdown and copy to clipboard.",
       "Security controls including CSRF protection, rate limiting, upload concurrency limits and private file storage."
+    ],
+    challenges: [
+      "Implementing staged summarization for long documents exceeding token limits without losing context across stages.",
+      "Retrieving relevant document excerpts for Q&A with accurate page citations while maintaining low latency.",
+      "Handling scanned/image-only PDFs gracefully with clear user feedback instead of failed processing."
     ],
     architecture: {
       type: "Document Intelligence Pipeline",

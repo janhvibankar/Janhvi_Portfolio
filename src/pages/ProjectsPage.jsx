@@ -28,7 +28,7 @@ const getFilterCategory = (originalCategory) => {
     case 'Applied AI/ML':
       return 'AI/Machine Learning';
     case 'Mobile Apps':
-      return 'iOS/Mobile Development';
+      return 'Android Mobile Development';
     default:
       return 'Other';
   }
@@ -38,7 +38,7 @@ const NEW_FILTER_CATEGORIES = [
   'All',
   'Full-Stack Development',
   'AI/Machine Learning',
-  'iOS/Mobile Development',
+  'Android Mobile Development',
   'Other'
 ];
 
@@ -455,12 +455,19 @@ export const ProjectsPage = ({ onBackToHome, onSelectProject }) => {
                         <span className={`badge-tech ${accent.badge}`} style={{ fontSize: '0.7rem' }}>
                           {project.category}
                         </span>
-                        {project.featured && (
-                          <span className="badge-tech badge-coral" style={{ fontSize: '0.65rem', display: 'flex', alignItems: 'center', gap: '0.2rem' }}>
-                            <Sparkles size={10} />
-                            <span>Featured</span>
-                          </span>
-                        )}
+                        <div style={{ display: 'flex', gap: '0.35rem', alignItems: 'center' }}>
+                          {project.featured && (
+                            <span className="badge-tech badge-coral" style={{ fontSize: '0.65rem', display: 'flex', alignItems: 'center', gap: '0.2rem' }}>
+                              <Sparkles size={10} />
+                              <span>Featured</span>
+                            </span>
+                          )}
+                          {project.freelance && (
+                            <span className="badge-tech badge-lime" style={{ fontSize: '0.65rem', display: 'flex', alignItems: 'center', gap: '0.2rem' }}>
+                              <span>Freelance Project</span>
+                            </span>
+                          )}
+                        </div>
                       </div>
                     </div>
 

@@ -307,83 +307,91 @@ export const ProjectModal = ({ project, onClose }) => {
           )}
 
           {/* Key Features & Challenges Grid */}
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-              gap: '1.5rem',
-              marginBottom: '2rem'
-            }}
-          >
-            <div>
-              <h4
-                style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '0.75rem',
-                  letterSpacing: '0.08em',
-                  textTransform: 'uppercase',
-                  color: 'var(--text-muted)',
-                  marginBottom: '0.6rem'
-                }}
-              >
-                Features & Capabilities
-              </h4>
-              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-                {project.keyFeatures.map((feat, i) => (
-                  <li key={i} style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', display: 'flex', gap: '0.5rem' }}>
-                    <span style={{ color: 'var(--accent-coral)' }}>•</span>
-                    <span>{feat}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <h4
-                style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '0.75rem',
-                  letterSpacing: '0.08em',
-                  textTransform: 'uppercase',
-                  color: 'var(--text-muted)',
-                  marginBottom: '0.6rem'
-                }}
-              >
-                Challenges Solved
-              </h4>
-              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-                {project.challenges.map((c, i) => (
-                  <li key={i} style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', display: 'flex', gap: '0.5rem' }}>
-                    <AlertTriangle size={14} style={{ color: 'var(--accent-coral)', flexShrink: 0, marginTop: '3px' }} />
-                    <span>{c}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          {/* Technologies Used */}
-          <div style={{ marginBottom: '2.5rem' }}>
-            <h4
+          {((project.keyFeatures && project.keyFeatures.length > 0) || (project.challenges && project.challenges.length > 0)) && (
+            <div
               style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: '0.75rem',
-                letterSpacing: '0.08em',
-                textTransform: 'uppercase',
-                color: 'var(--text-muted)',
-                marginBottom: '0.65rem'
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+                gap: '1.5rem',
+                marginBottom: '2rem'
               }}
             >
-              Technology Stack
-            </h4>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
-              {project.technologies.map((t, idx) => (
-                <span key={idx} className="badge-tech" style={{ fontSize: '0.75rem' }}>
-                  {t}
-                </span>
-              ))}
+              {project.keyFeatures && project.keyFeatures.length > 0 && (
+                <div>
+                  <h4
+                    style={{
+                      fontFamily: 'var(--font-mono)',
+                      fontSize: '0.75rem',
+                      letterSpacing: '0.08em',
+                      textTransform: 'uppercase',
+                      color: 'var(--text-muted)',
+                      marginBottom: '0.6rem'
+                    }}
+                  >
+                    Features & Capabilities
+                  </h4>
+                  <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+                    {project.keyFeatures.map((feat, i) => (
+                      <li key={i} style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', display: 'flex', gap: '0.5rem' }}>
+                        <span style={{ color: 'var(--accent-coral)' }}>•</span>
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {project.challenges && project.challenges.length > 0 && (
+                <div>
+                  <h4
+                    style={{
+                      fontFamily: 'var(--font-mono)',
+                      fontSize: '0.75rem',
+                      letterSpacing: '0.08em',
+                      textTransform: 'uppercase',
+                      color: 'var(--text-muted)',
+                      marginBottom: '0.6rem'
+                    }}
+                  >
+                    Challenges Solved
+                  </h4>
+                  <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+                    {project.challenges.map((c, i) => (
+                      <li key={i} style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', display: 'flex', gap: '0.5rem' }}>
+                        <AlertTriangle size={14} style={{ color: 'var(--accent-coral)', flexShrink: 0, marginTop: '3px' }} />
+                        <span>{c}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
-          </div>
+          )}
+
+          {/* Technologies Used */}
+          {project.technologies && project.technologies.length > 0 && (
+            <div style={{ marginBottom: '2.5rem' }}>
+              <h4
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.75rem',
+                  letterSpacing: '0.08em',
+                  textTransform: 'uppercase',
+                  color: 'var(--text-muted)',
+                  marginBottom: '0.65rem'
+                }}
+              >
+                Technology Stack
+              </h4>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
+                {project.technologies.map((t, idx) => (
+                  <span key={idx} className="badge-tech" style={{ fontSize: '0.75rem' }}>
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Current Scope Notes / Limitations */}
           {project.notes && project.notes.length > 0 && (

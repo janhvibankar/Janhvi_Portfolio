@@ -312,20 +312,30 @@ export const projectsData = [
     ]
   },
   {
-    id: "placeholder-ios-app",
-    title: "iOS Application Development",
-    tagline: "Functional mobile experience concept",
-    shortDescription: "An iOS application development project focused on creating a functional mobile experience with an intuitive interface and practical features.",
-    detailedDescription: "Currently a placeholder project for an iOS application.",
+    id: "kagwad-taluka-app",
+    title: "Kagwad Taluka App",
+    tagline: "Private community app for residents of Kagwad Taluka",
+    shortDescription: "A private community app for residents of Kagwad Taluka, covering community news, announcements, village/vehicle/school directories, local advertisements, and welfare scheme information, in English and Kannada. 500+ downloads on Google Play (as of December 2026).",
+    detailedDescription: "Kagwad Taluka App is a private community app for residents of Kagwad Taluka, covering community news, announcements, village/vehicle/school directories, local advertisements, and welfare scheme information, in English and Kannada. 500+ downloads on Google Play (as of December 2026).",
     category: "Mobile Apps",
-    status: "Placeholder",
+    status: "Completed",
     featured: false,
-    placeholder: true,
-    year: "2026",
-    technologies: ["Swift", "SwiftUI"],
+    year: "2024",
+    accentColor: "var(--accent-lavender)",
+    technologies: ["Flutter", "Dart", "Firebase", "Google Maps API", "Cloud Functions"],
     github: null,
-    live: null,
-    metrics: []
+    live: "https://play.google.com/store/apps/details?id=com.oysterkode.kagwad",
+    keyFeatures: [
+      "Community news and announcements in English and Kannada.",
+      "Village, vehicle, and school directories.",
+      "Local advertisements and welfare scheme information.",
+      "On-the-fly bilingual language translation support.",
+      "Push notifications via Firebase Cloud Functions.",
+      "Guest-first sign-in and transactional engagement features like likes and deep linking."
+    ],
+    notes: [
+      "TODO: Add project screenshots (1200x800px): Home Feed, Directory, News Detail."
+    ]
   },
   {
     id: "placeholder-ats-checker",

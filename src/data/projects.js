@@ -259,6 +259,59 @@ export const projectsData = [
     }
   },
   {
+    id: "library-management-system",
+    title: "Library Management System",
+    tagline: "Java Swing desktop application for catalog management, secure circulation, and fine calculation",
+    shortDescription: "A robust Java Swing desktop application backed by MySQL 8.0 for managing library catalogs, members, and book circulation, featuring PBKDF2-secured login and transactional integrity.",
+    detailedDescription: "Audited, secured, tested, and documented a group-built academic project. This application provides a full management suite for library operations, including book issuing, returns, and inventory tracking. It implements a three-layer architecture (GUI -> DAO/Logic -> Models) ensuring transactional consistency for all circulation activity, with PBKDF2-HMAC-SHA256 password security and protection against SQL injection.",
+    category: "Full Stack",
+    status: "Completed",
+    featured: false,
+    accentColor: "var(--accent-lime)",
+    technologies: ["Java SE 23", "Swing", "JDBC", "MySQL 8.0", "PBKDF2"],
+    github: "https://github.com/janhvibankar/LibraryManagementSystem",
+    live: null,
+    metrics: [
+      { label: "Unit Tests", value: "28/28 Pass" },
+      { label: "Integration Tests", value: "29/29 Pass" },
+      { label: "Architecture", value: "3-Tier Swing" }
+    ],
+    myContribution: [
+      "Refactored the application to remove hardcoded credentials and configuration, moving settings to OS environment variables.",
+      "Fixed inventory corruption bugs where stock could become negative or exceed library capacity.",
+      "Implemented PBKDF2-HMAC-SHA256 password security with automatic legacy migration.",
+      "Reconstructed missing schema/sample data and wrote full project documentation including ER diagrams."
+    ],
+    keyFeatures: [
+      "Transactional book issue/return flows enforcing inventory integrity.",
+      "Live dashboard showing total books, members, active loans, and today's activity.",
+      "Fine calculation preview at $5.00/day for overdue returns.",
+      "Secure member management with active-loan deletion blocks."
+    ],
+    challenges: [
+      "Ensuring SQL-level constraints (FKs, CHECK) correctly prevented state corruption during high-concurrency circulation tasks.",
+      "Managing Swing's Event Dispatch Thread for complex multi-form interaction."
+    ],
+    outcomes: [
+      "Achieved 100% pass rate across 57 unit/integration tests on JDK 23.",
+      "Established a documented, secure, and maintainable codebase."
+    ],
+    architecture: {
+      type: "3-Layer Desktop Architecture",
+      flow: [
+        "Swing GUI (com.library.gui)",
+        "DAO/Business Logic (com.library.dao)",
+        "Models & JDBC Layer",
+        "MySQL 8.0 Database (InnoDB)"
+      ]
+    },
+    notes: [
+      "TODO: Add contributor permissions and LICENSE to repository.",
+      "Known limitations: Lacks table filtering, CSV exports, and connection pooling (HikariCP).",
+      "Media: Recommended screenshots (1200x800px): Login, Dashboard, Issue Book, Return Book with Fine Preview, ER Diagram."
+    ]
+  },
+  {
     id: "placeholder-ios-app",
     title: "iOS Application Development",
     tagline: "Functional mobile experience concept",
